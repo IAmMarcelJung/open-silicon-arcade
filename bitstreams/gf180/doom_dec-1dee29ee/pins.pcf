@@ -1,0 +1,49 @@
+set_io qspi_cs_rom_n X0Y10/C # fpga[9] J3.9 Bank0 = decoder Pmod CS A0 (bridged: flash U2)
+set_io qspi_sd[0] X0Y10/D # fpga[8] J3.3 Bank0 (decoder Pmod D0)
+set_io qspi_sd[1] X0Y9/C # fpga[13] J3.7 Bank0 (decoder Pmod D1)
+set_io qspi_sck X0Y10/B # fpga[10] J3.2 Bank0 (decoder Pmod CLK)
+set_io qspi_sd[2] X0Y10/A # fpga[11] J3.8 Bank0 (decoder Pmod D2)
+set_io qspi_sd[3] X0Y9/D # fpga[12] J3.1 Bank0 (decoder Pmod D3)
+set_io qspi_cs_ram_n X0Y11/A # fpga[7] J3.10 Bank0 = decoder Pmod CS A2 (bridged: PSRAM U4)
+set_io lcd_sdo X0Y2/C # fpga[41] J13.1 Bank3
+set_io lcd_dc X0Y3/A # fpga[39] J13.2 Bank3
+set_io lcd_sck X0Y2/D # fpga[40] J13.7 Bank3
+set_io lcd_cs_n X0Y4/A # fpga[35] J13.4 Bank3 (bringup tft2_cs)
+set_io lcd_rst_n X0Y3/C # fpga[37] J13.3 Bank3 (bringup tft2_rst) = cpu_rst_n
+set_io cpu_rst_n X0Y1/C # fpga[45] RP2040 GPIO10
+set_io dbg_sck X0Y1/D # fpga[44] RP2040 GPIO11
+set_io dbg_sdo X0Y2/A # fpga[43] RP2040 GPIO12
+set_io dbg_sel X0Y2/B # fpga[42] RP2040 GPIO13
+set_io btn[0] X0Y12/B # fpga[2] SW sw0
+set_io btn[1] X0Y12/A # fpga[3] SW sw1
+set_io btn[2] X0Y11/D # fpga[4] SW sw2
+set_io btn[3] X0Y11/C # fpga[5] SW sw3
+# unused pads: explicit high-Z IO cells (nb_gf_top nc[], T = 1)
+set_io nc[0] X0Y1/A # fpga[47] RP2040 GPIO8 (U6.11, direct)
+set_io nc[1] X0Y1/B # fpga[46] RP2040 GPIO9 (U6.12, direct)
+set_io nc[2] X0Y3/B # fpga[38] J13.8 Bank3
+set_io nc[3] X0Y3/D # fpga[36] J13.9 Bank3
+set_io nc[4] X0Y4/B # fpga[34] J13.10 Bank3
+set_io nc[5] X0Y4/C # fpga[33] J6.2 Bank2
+set_io nc[6] X0Y4/D # fpga[32] J6.8 Bank2
+set_io nc[7] X0Y5/A # fpga[31] J6.3 Bank2
+set_io nc[8] X0Y5/B # fpga[30] J6.9 Bank2
+set_io nc[9] X0Y5/C # fpga[29] J6.4 Bank2
+set_io nc[10] X0Y5/D # fpga[28] J6.10 Bank2
+set_io nc[11] X0Y6/A # fpga[27] J5.1 Bank1
+set_io nc[12] X0Y6/B # fpga[26] J5.7 Bank1
+set_io nc[13] X0Y6/C # fpga[25] J5.2 Bank1
+set_io nc[14] X0Y6/D # fpga[24] J5.8 Bank1
+set_io nc[15] X0Y7/A # fpga[23] J5.3 Bank1
+set_io nc[16] X0Y7/B # fpga[22] J5.9 Bank1
+set_io nc[17] X0Y7/C # fpga[21] J5.4 Bank1
+set_io nc[18] X0Y7/D # fpga[20] J5.10 Bank1
+set_io nc[19] X0Y8/A # fpga[19] LED D4 G (R25 100R)
+set_io nc[20] X0Y8/B # fpga[18] LED D4 R (R27 100R)
+set_io nc[21] X0Y8/C # fpga[17] LED D4 B (R26 220R)
+set_io nc[22] X0Y8/D # fpga[16] LED D3 G (R29 100R)
+set_io nc[23] X0Y9/A # fpga[15] LED D3 R (R30 100R)
+set_io nc[24] X0Y9/B # fpga[14] LED D3 B (R28 220R)
+set_io nc[25] X0Y11/B # fpga[6] J3.4 Bank0 = decoder Pmod CS A1 (U1 not fitted)
+set_io nc[26] X0Y12/C # fpga[1] J6.7 Bank2
+set_io nc[27] X0Y12/D # fpga[0] J6.1 Bank2

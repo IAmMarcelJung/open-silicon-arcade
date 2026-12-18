@@ -1,0 +1,119 @@
+open-silicon-arcade: games for Greyhound, DI-OWAS, HeiChips and the gf180mcu FABulous FPGA
+
+Copyright and licence per file: SPDX headers, else REUSE.toml (https://reuse.software); licence texts in LICENSES/.
+This repository contains original work and parts of the following works:
+
+open-silicon-arcade (this repository)
+  Copyright 2026 Marcel Jung. Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt), except
+  the files listed below with another licence.
+  Written for this repository (some first in a fork of greyhound-ihp-v1 and moved here with their history):
+  common/, platform/greyhound/{doom,wolf3d,boot_select}/, platform/di-owas/, platform/heichips/, platform/gf180/
+  (except the st7735_bounce design in platform/gf180/bounce/, see wsrun1-fpga-bringup below), tools/, the
+  modifications of platform/greyhound/sdk/, the Doom and Wolf4SDL fork commits in engines/.
+  Files derived from GPL engine code are GPL-2.0-or-later and keep the upstream copyright lines (see doom_riscv,
+  Wolf4SDL below).
+
+greyhound-ihp-v1 (https://github.com/mole99/greyhound-ihp-v1)
+  Greyhound board support and chip firmware, Copyright 2025 Leo Moser (mole99) and contributors.
+  Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+  Used in: platform/greyhound/sdk/ (bsp/, config.mk, toolchain.mk, pico.mk, emu.mk, tools/rvsim/ base),
+  modified for open-silicon-arcade (modified files carry a "Modified for open-silicon-arcade" note).
+  platform/greyhound/start.S (the Greyhound games' start-up) uses its bsp/vectors.S (Copyright
+  2019 ETH Zurich and University of Bologna, Apache-2.0) and bsp/crt0.S (Copyright 2017 SiFive Inc., 2019 ETH
+  Zurich and University of Bologna, FreeBSD licence = BSD-2-Clause, LICENSES/BSD-2-Clause.txt).
+
+EF_UART (https://github.com/efabless/EF_UART, via greyhound-ihp-v1)
+  UART driver, Copyright 2024 Efabless Corp. (Mohamed Shalan). Licensed under the Apache License, Version 2.0.
+  Used in: platform/greyhound/sdk/bsp/drivers/EF_UART/.
+
+picorv32 (https://github.com/YosysHQ/picorv32, via greyhound-ihp-v1)
+  firmware/makehex.py by Claire Xenia Wolf, released into the public domain (LICENSES/LicenseRef-PublicDomain.txt).
+  Used in: platform/greyhound/sdk/makehex.py.
+
+greyhound-ihp-bringup (https://github.com/mole99/greyhound-ihp-bringup)
+  Board bring-up helpers, Copyright 2025 Leo Moser (mole99) and contributors (Stefan Huwar).
+  Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+  Used in: platform/greyhound/sdk/board/ (utils.py, soc_power.sh, winbond.py, main.py),
+  bitstreams/greyhound/vga_framebuffer_periph-*/ (design by Leo Moser); the other pinned bitstreams are designs
+  built on it (bitstreams/greyhound/*/SOURCE.txt).
+
+Included: bitstreams/greyhound/fabric/, the Greyhound fabric files the bitstream flow reads (pips, BELs, bitstream
+  spec, yosys maps, bitgen scripts), copied from mole99/greyhound-ihp-bringup ccd36b4 (Leo Moser, Apache-2.0;
+  bitstreams/greyhound/fabric/SOURCE.txt).
+Fetched by flake.nix (not included): stnolting/neorv32 90a4c867 (BSD-3-Clause); xPack riscv-none-elf-gcc 15.2.0-1;
+  from nixpkgs: MicroPython 1.27.0 (mpy-cross, MIT) and mpremote 1.25.0 (MIT).
+  nix/fasm.nix is taken from greyhound-ihp-bringup (Leo Moser, Apache-2.0). bitstreams/greyhound/*/rtl: design RTL
+  based on greyhound-ihp-bringup ccd36b4 (Apache-2.0), changed in an unpublished fork: the copy here is the
+  reference; vga_framebuffer_periph by Leo Moser.
+
+micropython-winbond 0.5.4 (https://github.com/brainelectronics/micropython-winbond)
+  Copyright (c) 2022 brainelectronics and contributors, based on code by crizeo (MicroPython forum).
+  Licensed under the MIT License (LICENSES/MIT.txt).
+  Used in: platform/greyhound/sdk/board/winbond.py (added to greyhound-ihp-bringup by Stefan Huwar).
+
+gf180mcu-fabulous-fpga (https://github.com/mole99/gf180mcu-fabulous-fpga, commit 97da81d)
+  The gf180mcu FABulous fabric of the wafer.space run 1 chip, by Leo Moser (mole99) and contributors.
+  Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt). Not included: the flow files in
+  bitstreams/gf180/fabric/fabulous/ describe this fabric, and the gf180 timing model (pip delays in pips.txt,
+  bitstreams/gf180/fabric/timing/) was derived from its tapeout files (tile netlists and SPEF) with OpenSTA.
+
+wsrun1-fpga-bringup (https://github.com/mole99/wsrun1-fpga-bringup)
+  Bring-up of the wafer.space run 1 FPGA, by Leo Moser (mole99) and contributors. Licensed under the
+  Apache License, Version 2.0 as stated for the repository (LICENSES/Apache-2.0.txt).
+  Used in: bitstreams/gf180/fabric/{techmap,primitives,memlib,scripts}/ and fabulous/{bitStreamSpec.bin,
+  .FABulous/bel.v3.txt,.FABulous/placement_estimate.txt}, copied unchanged from commit 81a9a99
+  (bitstreams/gf180/fabric/SOURCE.txt).
+  st7735_bounce by Jonas K. (user_designs/designs/st7735_bounce at commit e50c42c): platform/gf180/bounce/rtl/ and
+  platform/gf180/bounce/sim/upstream/, unchanged, and the bitstream bitstreams/gf180/bounce-*/ built from it
+  (platform/gf180/bounce/README.md).
+
+heichips25-tapeout (https://github.com/HeiChips/heichips25-tapeout, 000939efd136a9b56b2cfd84ae67a1d7d8b9b803)
+  HeiChips 2025 tapeout repository. Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+  Used in: platform/heichips/fabric/m4/fabric/makefile.include (adapted, marked as modified). The rest of it,
+  heichips25-fazyrv-exotiny and FazyRV-ExoTiny (MIT RTL) are fetched by platform/heichips/fabric/fetch_upstream.sh,
+  not included.
+
+heichips25-fazyrv-exotiny (https://github.com/HeiChips/heichips25-fazyrv-exotiny, 4c1aee8eefc89ea84d3aee82c92389309357f5e2)
+  FazyRV ExoTiny simulation firmware by Meinhard Kissich. Licensed under the Apache License, Version 2.0.
+  Used in: platform/heichips/{rvsim/calib,fabric/m4/sim,fabric/m4/unit}/riscv.ld (adapted from sim/firmware/riscv.ld).
+
+doom_riscv (https://github.com/smunaut/doom_riscv), engines/doom_riscv
+  id Software's Doom source (Copyright (C) 1993-1996 id Software, Inc.) as ported by Sylvain Munaut (Copyright (C)
+  2021). Licensed under the GNU GPL v2 or later (GPL-2.0-or-later, LICENSES/GPL-2.0-or-later.txt).
+  Derived platform files (GPL-2.0-or-later, upstream copyright lines kept): platform/{greyhound,heichips}/doom/
+  {i_main,i_system,i_video,libc_backend}.c, common/doom/i_sound_stub.c (no-sound stubs, Greyhound SOUND=0 and
+  HeiChips), platform/di-owas/doom/{i_main,i_system,i_video,libc_backend}.c, platform/greyhound/start.S
+  (GPL-2.0-or-later AND BSD-2-Clause AND Apache-2.0, see greyhound-ihp-v1 above),
+  platform/greyhound/wolf3d/libc_backend.c, common/libc_rofs.c (the shared newlib layer of every game).
+
+Wolf4SDL (https://github.com/mozzwald/wolf4sdl, fork of Wolf4SDL by Moritz "Ripper" Kroll), engines/wolf4sdl
+  id Software's Wolfenstein 3D source. Licensed under the GNU GPL v2 or later (LICENSES/GPL-2.0-or-later.txt): id
+  relicensed the original source under the GPL (John Carmack, e-mail to Fabian Greffrath, 2011-09-01, "Re: License
+  of Wolf3d source code"; Debian's wolf4sdl copyright file,
+  https://metadata.ftp-master.debian.org/changelogs/contrib/w/wolf4sdl/stable_copyright; Carmack's iPhone Wolf3D
+  source README, 2009-03-20). engines/wolf4sdl/license-id.txt is the original limited-use licence, kept for history.
+  Derived platform file: platform/greyhound/wolf3d/id_pm_flash.cpp (from id_pm.cpp, GPL-2.0-or-later).
+  engines/wolf4sdl/signon.cpp is this repository's own sign-on screen (FABulous logo, DejaVu text), generated by
+  common/menu/mksignon.py, Apache-2.0; id Software's sign-on picture was removed.
+  Wolf3D game data (*.WL1, *.WL6: VSWAP, maps, graphics, audio) remains id Software copyright and is not included.
+  The host SDL build's OPL2 emulator, engines/wolf4sdl/dosbox/dbopl.{cpp,h}: DOSBox OPL emulator, Copyright (C)
+  2002-2010 The DOSBox Team, GNU GPL v2 or later (engines/wolf4sdl/license-gpl.txt), with its id_sd.cpp wrapper
+  (USE_GPL) from Wolf4SDL svn r262 as in Debian's wolf4sdl 1.7+svn262 package, taken from KS-Presto/Wolf4SDL
+  (https://github.com/KS-Presto/Wolf4SDL) commit 3ac0a0c (its import of svn r262). Not built for Greyhound or DI-OWAS.
+
+DejaVu fonts (https://dejavu-fonts.github.io/), common/menu/font8x16.h, common/menu/menu_tagline.h,
+engines/wolf4sdl/signon.cpp
+  8x16 bitmap rendered from DejaVu Sans Mono Bold by common/menu/mkfont.py; logo tagline bitmaps from DejaVu Sans /
+  Sans Bold by common/menu/menu_tagline.py; the Wolf3D sign-on screen's text (common/menu/mksignon.py). Copyright (c) 2003 by Bitstream, Inc.
+  (Bitstream Vera; DejaVu changes are in the public domain). Bitstream Vera licence (LICENSES/Bitstream-Vera.txt).
+
+FABulous (https://github.com/FPGA-Research/FABulous), common/menu/logos/fabulous.png
+  FABulous logo, docs/source/figs/FABulouslogo_wide_2.png as of commit b0dafca8608172e577772e2058807b59342953ae
+  (2024-07-17, unchanged since); redrawn at fb resolution by common/menu/menu.c and in the Wolf3D sign-on screen
+  (engines/wolf4sdl/signon.cpp). Licensed under the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt).
+  The vga_framebuffer_periph.v top of bitstreams/greyhound/vga_framebuffer_periph-*/ carries the FABulous
+  contributors' copyright line (as in greyhound-ihp-bringup).
+
+DI-OWAS (https://github.com/DI-OWAS), common/menu/logos/di-owas.png
+  DI-OWAS project logo, from the README of the DI-OWAS GitHub organisation. The DI-OWAS project is licensed under
+  the Apache License, Version 2.0 (LICENSES/Apache-2.0.txt); so is the logo.

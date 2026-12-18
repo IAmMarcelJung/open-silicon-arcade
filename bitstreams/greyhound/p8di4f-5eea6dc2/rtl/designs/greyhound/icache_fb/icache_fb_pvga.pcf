@@ -1,0 +1,16 @@
+# Digilent PmodVGA across J3 + J5 (board orientation, user photo + PCB 2026-11-22): header J2 in J3 = Bank0
+# (pins 1-4 G0-G3, 7 HS, 8 VS, 9/10 NC), header J1 in J5 = Bank1 (pins 1-4 R0-R3, 7-10 B0-B3).
+set_io vga_g[0] X0Y14/B
+set_io vga_g[1] X0Y14/A
+set_io vga_g[2] X0Y13/B
+set_io vga_g[3] X0Y13/A
+set_io vga_hs   X0Y12/B
+set_io vga_vs   X0Y12/A
+set_io vga_r[0] X0Y10/B
+set_io vga_r[1] X0Y10/A
+set_io vga_r[2] X0Y9/B
+set_io vga_r[3] X0Y9/A
+set_io vga_b[0] X0Y8/B
+set_io vga_b[1] X0Y8/A
+set_io vga_b[2] X0Y7/B
+set_io vga_b[3] X0Y7/A

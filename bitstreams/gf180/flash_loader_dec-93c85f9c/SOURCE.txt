@@ -1,0 +1,5 @@
+design: flash_loader for the decoder Pmod (qspi_flash_psram_pmod, 74AHC138 not fitted, A0 bridged to the flash CS, A2 to PSRAM U4's CS): RP2040 SPI1 <-> Pmod flash or PSRAM wires, RP2040 GP8 picks the chip (the other CS stays high), unused pads incl. A1 high-Z; qpi_exit (GP9) high = QPI framing for the mode exits: SD3 = SD1 = MOSI, SD2 = SD0 = 1 (flash FFh, PSRAM F5h; pico/flash_pmod.py bit-bangs exact SCK counts); bit 93c85f9c (md5 26bcbaae); replaces an earlier loader, not shipped (SD2 / SD3 always high: no PSRAM QPI exit)
+rtl: platform/gf180/flash/rtl (top flash_loader_dec_top around flash_loader_top), pins platform/gf180/flash/syn/flash_loader_dec.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous); wires as that earlier loader + one LUT on SD0 / SD3 (OR with qpi_exit) and the CS
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh flash_loader_dec-93c85f9c (recipe: build.sh; check: SHA256SUMS)

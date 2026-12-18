@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
+# Licence annotations for files without an in-file header (copied unchanged, generated, or binary). The last matching
+# annotation wins.
+version = 1
+
+[[annotations]]
+path = ["*/rtl/**", "*/pins.pcf", "*/SOURCE.txt", "*/SHA256SUMS", "*/*.bit", "*/*.bin", ".gitignore", "fabric/abc/**", "fabric/timing/**", "fabric/SOURCE.txt"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Marcel Jung"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["fabric/techmap/**", "fabric/primitives/**", "fabric/memlib/**", "fabric/scripts/**", "fabric/fabulous/bitStreamSpec.bin", "fabric/fabulous/.FABulous/bel.v3.txt", "fabric/fabulous/.FABulous/placement_estimate.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2025 Leo Moser"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["fabric/fabulous/.FABulous/pips.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Leo Moser", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# st7735_bounce (mole99/wsrun1-fpga-bringup, Jonas K.) built by this flow.
+[[annotations]]
+path = ["bounce-*/*.bit"]
+precedence = "override"
+SPDX-FileCopyrightText = ["2026 Jonas K.", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"

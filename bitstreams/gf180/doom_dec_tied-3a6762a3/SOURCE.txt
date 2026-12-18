@@ -1,0 +1,15 @@
+design: doom_dec-1dee29ee with the write enables of its free RegFiles tied off (common/tools/tie_fasm.py): no writes
+  into them at run time. Untied, the free RegFiles X4Y1, X4Y2 take W_en from GF_SRAM X8Y4 Q7 / Q3 and X4Y12 from the
+  used RegFile X4Y9 AD3 (default mux inputs), so they are written whenever those bits are 1 at a clock edge
+doom_dec_tied.bit 3a6762a3 (md5 4e99804f): the same placement and routing as the pinned doom_dec-1dee29ee (the fasm
+  before tie_fasm builds that bit exactly) + 12 tie features: X4Y1 and X4Y2 W_en from a tile GND0 (X8Y1, X8Y2) over
+  free wires, X4Y12 W_en from the design's constant-0 LUT X5Y12/H (INIT 0). All 6 GF_SRAMs are used: no SRAM ties.
+  Ties do not stop the writes during a load (platform/gf180/retention_test/README.md)
+rtl, pins, synth, pnr: as doom_dec-1dee29ee (its rtl/ and pins.pcf, seed 20, TM wpclks, qspi_sck pinned X1Y8/F)
+gates: hiz_check 48 pads, loop_check OK (also on the tied fasm), tie_check OK (3 free RegFiles, W_en = 0 by constant
+  propagation; base fasm kept whole)
+timing: not re-analysed; the ties add only free wires and loads on the constant-0 net ($PACKER_GND)
+board (second die, 2026-12-16): 125/24 FAIL, 125/25 = 5.00 MHz PASS as doom_dec, same title frame times as
+  doom_dec (the ties change no behaviour). 900 s soak at 125/25, demo gameplay 2.44 s/frame = 0.410 fps
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh doom_dec_tied-3a6762a3 (recipe: build.sh with TIE=1; check:
+  SHA256SUMS; POST: untied bit = pinned doom_dec.bit)

@@ -1,0 +1,11 @@
+# icache_fb common pin plan (user 2026-11-22; p8di4 / p8di4f, shared with the PmodVGA line fb444): PSRAM Pmod in
+# J6 = Bank2 (pads as icache_fb.pcf) except Pmod A1 (J6.4, GPIO19): FRAME_MARK (direct CS, '138 not fitted; LA on the
+# empty U1 footprint pad 2). I2S2 in J13 (icache_fb_i2s_j13.pcf), TinyVGA J3 or J5 (icache_fb_tvga_j3 / _j5.pcf).
+set_io pmod_d[3] X0Y6/B
+set_io pmod_clk  X0Y6/A
+set_io pmod_d[0] X0Y5/B
+set_io frame_mark X0Y5/A
+set_io pmod_d[1] X0Y4/B
+set_io pmod_d[2] X0Y4/A
+set_io pmod_a0   X0Y3/B
+set_io pmod_a2   X0Y3/A

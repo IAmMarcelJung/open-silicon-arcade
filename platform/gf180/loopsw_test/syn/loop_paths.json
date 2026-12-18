@@ -1,0 +1,112 @@
+{
+ "lsw_b0": [
+  {
+   "sink": "B_ADR0",
+   "ns": 29.472,
+   "wires": [
+    "X4Y12/BD0",
+    "X4Y12/N1BEG2",
+    "X4Y11/N1END2",
+    "X4Y11/JS2BEG5",
+    "X4Y11/JS2END5",
+    "X4Y11/S2BEG5",
+    "X4Y12/S2MID5",
+    "X4Y12/S2BEGb5",
+    "X4Y13/S2END5",
+    "X4Y13/N2BEGb2",
+    "X4Y12/N2END2",
+    "X4Y12/JS2BEG1",
+    "X4Y12/JS2END1",
+    "X4Y12/S2BEG1",
+    "X4Y13/S2MID1",
+    "X4Y13/N2BEG6",
+    "X4Y12/N2MID6",
+    "X4Y12/J2MID_GHa_BEG0",
+    "X4Y12/J2MID_GHa_END0",
+    "X4Y12/B_ADR0"
+   ]
+  },
+  {
+   "sink": "B_ADR4",
+   "ns": 20.106,
+   "wires": [
+    "X4Y12/BD0",
+    "X4Y12/N1BEG2",
+    "X4Y11/N1END2",
+    "X4Y11/JS2BEG5",
+    "X4Y11/JS2END5",
+    "X4Y11/S2BEG5",
+    "X4Y12/S2MID5",
+    "X4Y12/S2BEGb5",
+    "X4Y13/S2END5",
+    "X4Y13/N2BEGb2",
+    "X4Y12/N2END2",
+    "X4Y12/B_ADR4"
+   ]
+  }
+ ],
+ "lsw_b1": [
+  {
+   "sink": "B_ADR1",
+   "ns": 31.257,
+   "wires": [
+    "X4Y12/BD1",
+    "X4Y12/S1BEG1",
+    "X4Y13/S1END1",
+    "X4Y13/N1BEG2",
+    "X4Y12/N1END2",
+    "X4Y12/JS2BEG5",
+    "X4Y12/JS2END5",
+    "X4Y12/S2BEG5",
+    "X4Y13/S2MID5",
+    "X4Y13/N2BEG2",
+    "X4Y12/N2MID2",
+    "X4Y12/J2MID_GHa_BEG1",
+    "X4Y12/J2MID_GHa_END1",
+    "X4Y12/B_ADR1"
+   ]
+  }
+ ],
+ "lsw_b3": [
+  {
+   "sink": "B_ADR3",
+   "ns": 14.666,
+   "wires": [
+    "X4Y12/BD3",
+    "X4Y12/S1BEG3",
+    "X4Y13/S1END3",
+    "X4Y13/N1BEG0",
+    "X4Y12/N1END0",
+    "X4Y12/JS2BEG7",
+    "X4Y12/JS2END7",
+    "X4Y12/S2BEG7",
+    "X4Y13/S2MID7",
+    "X4Y13/N2BEG0",
+    "X4Y12/N2MID0",
+    "X4Y12/J2MID_GHa_BEG3",
+    "X4Y12/J2MID_GHa_END3",
+    "X4Y12/B_ADR3"
+   ]
+  }
+ ],
+ "lsw_b2": [
+  {
+   "sink": "B_ADR2",
+   "ns": 29.165,
+   "wires": [
+    "X3Y12/LG_O",
+    "X3Y12/S1BEG2",
+    "X3Y13/S1END2",
+    "X3Y13/N1BEG1",
+    "X3Y12/N1END1",
+    "X3Y12/JE2BEG4",
+    "X3Y12/JE2END4",
+    "X3Y12/E2BEG4",
+    "X4Y12/E2MID4",
+    "X4Y12/J2MID_GHa_BEG2",
+    "X4Y12/J2MID_GHa_END2",
+    "X4Y12/B_ADR2"
+   ]
+  }
+ ]
+}

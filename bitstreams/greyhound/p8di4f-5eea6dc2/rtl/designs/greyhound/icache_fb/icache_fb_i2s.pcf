@@ -1,0 +1,10 @@
+# icache_fb_p8di audio: Digilent Pmod I2S2 in J3 (GPIO0-7), see ../audio_i2s/README.md. Upper row =
+# CS4344 DAC; lower row = CS5343 ADC, unused (MCLK held low, LRCK / SCLK / SDOUT fabric inputs).
+set_io dac_mclk   X0Y14/B
+set_io dac_lrck   X0Y14/A
+set_io dac_sclk   X0Y13/B
+set_io dac_sdin   X0Y13/A
+set_io adc_mclk   X0Y12/B
+set_io adc_lrck   X0Y12/A
+set_io adc_sclk   X0Y11/B
+set_io adc_sdout  X0Y11/A

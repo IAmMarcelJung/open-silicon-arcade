@@ -1,0 +1,160 @@
+# Timing-driven PnR with the FABulous timing model: make TIMED=1
+# (model: ../../timing/run_timing_model.sh -> <workspace>/timing/fab_root_typ).
+TIMING_ROOT		?= $(abspath ../../../../../../timing/fab_root_typ)
+NEXTPNR_FREQ		?= 50
+ifeq ($(TIMED),1)
+ifeq ($(wildcard $(TIMING_ROOT)/.FABulous/pips.txt),)
+$(error no timing model in $(TIMING_ROOT); run greyhound_v1/timing/run_timing_model.sh)
+endif
+FABULOUS_ROOT		:= $(TIMING_ROOT)
+NEXTPNR_FLAGS		+= --freq $(NEXTPNR_FREQ)
+endif
+# Optional placement constraints: <top>_place.py (nextpnr python, run before placement).
+PRE_PLACE		?= $(wildcard $(TOP)_place.py)
+NEXTPNR_FLAGS		+= $(if $(PRE_PLACE),--pre-place $(PRE_PLACE))
+
+# Paths
+FABULOUS_ROOT 		?= $(abspath ../../../fabulous)
+PCF_CONSTRAINTS 		?= $(abspath $(FABULOUS_ROOT)/constraints.pcf)
+TOP 			?= top_wrapper
+
+# Available flip-flops and init value
+FFS                     ?= -ff "\$$_DFF_P_" x \
+			   -ff "\$$_DFFE_PP_" x \
+			   -ff "\$$_SDFF_PP?_" x \
+			   -ff "\$$_SDFFCE_PP?P_" x \
+			   -ff "\$$_DLATCH_?_" x
+
+EXTRA_PLIBS_PATH 	 = -extra-plib ../../../primitives/prims.v \
+			   -extra-plib ../../../primitives/extra_primitives.v
+
+CELLS_MAP		 = -cells-map ../../../techmap/cells_map.v
+
+ARITH_MAP		 = -arith-map ../../../techmap/arith_map.v
+
+EXTRA_MAPS_PATH		 = -extra-map ../../../techmap/ff_map.v \
+			   -extra-map ../../../techmap/io_map.v \
+			   -extra-map ../../../techmap/latches_map.v \
+			   -extra-map ../../../techmap/regfile_map.v
+
+EXTRA_MLIBMAPS_PATH	 = -extra-mlibmap ../../../memlib/ram_regfile.txt
+
+BIT_GEN 			?= ../../../scripts/bit_gen.py
+# unused pads -> high-Z: T mux = VCC0 added to the routed fasm (P&R untouched); hiz_check.py proves it
+# (common/tools/hiz_*.py, paths exported by bitstreams/greyhound/build.sh)
+HIZ_FASM 		?= $(error HIZ_FASM unset: build with bitstreams/greyhound/build.sh)
+HIZ_CHECK 		?= $(error HIZ_CHECK unset: build with bitstreams/greyhound/build.sh)
+# unused RegFile / MULADD outputs registered (no combinational loops through them; P&R untouched), loop_check.py gate;
+# $(TOP)_loops.fasm/.bit = same routed fasm without that patch (board A/B only)
+LOOP_FASM 		?= $(error LOOP_FASM unset: build with bitstreams/greyhound/build.sh)
+LOOP_CHECK 		?= $(error LOOP_CHECK unset: build with bitstreams/greyhound/build.sh)
+BEL_FILE 		 = $(FABULOUS_ROOT)/.FABulous/bel.v2.txt
+PIP_FILE 		 = $(FABULOUS_ROOT)/.FABulous/pips.txt
+BIT_SPEC 		 = $(FABULOUS_ROOT)/bitStreamSpec.bin
+BIT_TO_HEX 		?= ../../../scripts/bit_to_hex.py
+BIT_TO_HEADER 		?= ../../../scripts/bit_to_header.py
+
+all: synth pnr bitstream hex header
+.PHONY: all
+
+# There's something wrong with the carry chain?
+# -> leads to glitches in some VGA designs
+
+synth: $(TOP).json
+.PHONY: synth
+
+$(TOP).json: $(RTL)
+	yosys \
+	-p \
+	"synth_fabulous \
+	-top $(TOP) \
+	-lut 4 \
+	-carry ha \
+	$(FFS) \
+	$(CELLS_MAP) \
+	$(ARITH_MAP) \
+	$(MULTIPLIER_MAP_PATH) \
+	$(EXTRA_PLIBS_PATH) \
+	$(EXTRA_MAPS_PATH) \
+	$(EXTRA_MLIBMAPS_PATH) \
+	$(CLKBUF_MAP_PATH) ; \
+	show -format dot -prefix $(TOP); \
+	write_json -noscopeinfo $(TOP).json; \
+	" \
+	$(RTL)
+
+pnr: $(TOP).fasm
+.PHONY: pnr
+
+$(TOP).fasm: $(TOP).json $(PRE_PLACE)
+	FAB_ROOT=$(FABULOUS_ROOT) \
+	nextpnr-generic \
+	--uarch fabulous \
+	--json $(TOP).json \
+	--write $(TOP)_out.json \
+	-o fasm=$(TOP).fasm \
+	-o corner=$(CORNER) \
+	-o pcf=$(PCF_CONSTRAINTS) \
+	--verbose \
+	--log $(TOP)_log.txt \
+	--timing-allow-fail \
+	$(NEXTPNR_FLAGS)
+	python3 $(HIZ_FASM) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
+	cp $(TOP).fasm $(TOP)_loops.fasm
+	python3 $(LOOP_FASM) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
+
+bitstream: $(TOP).bit
+.PHONY: bitstream
+
+$(TOP).bit: $(TOP).fasm
+	python3 $(HIZ_CHECK) $(TOP).fasm $(TOP)_out.json $(BEL_FILE)
+	python3 $(LOOP_CHECK) $(TOP).fasm $(TOP)_out.json $(BEL_FILE) $(PIP_FILE) $(BIT_SPEC)
+	python3 $(BIT_GEN) \
+	-genBitstream \
+	$(TOP).fasm \
+	$(BIT_SPEC) \
+	$(TOP).bit
+
+$(TOP)_loops.bit: $(TOP).fasm
+	python3 $(BIT_GEN) -genBitstream $(TOP)_loops.fasm $(BIT_SPEC) $(TOP)_loops.bit
+
+hex: $(TOP).hex
+.PHONY: hex
+
+$(TOP).hex: $(TOP).bit
+	python3 $(BIT_TO_HEX) \
+	$(TOP).bit \
+	$(TOP).hex
+
+header: $(TOP).h
+.PHONY: header
+
+$(TOP).h: $(TOP).bit
+	python3 $(BIT_TO_HEADER) \
+	$(TOP).bit \
+	$(TOP).h
+
+clean:
+	rm -rf $(TOP).json
+	rm -rf $(TOP)_out.json
+	rm -rf $(TOP).fasm $(TOP)_loops.fasm $(TOP)_loops.bit
+	rm -rf $(TOP)_log.txt
+	rm -rf $(TOP).bit
+	rm -rf $(TOP).hex
+	rm -rf $(TOP).h
+	rm -rf $(TOP).vh
+	rm -rf $(TOP).vhd
+	rm -rf $(TOP).csv
+	rm -rf $(TOP).dot
+.PHONY: clean
+
+help:
+	@echo "Commands:"
+	@echo " synth           ... Synthesize the user design"
+	@echo " pnr             ... Run Place and Route"
+	@echo " bitstream       ... Generate the bitstream"
+	@echo " hex             ... Convert bitstream to hex"
+	@echo " header          ... Convert bitstream to a C header"
+	@echo " clean           ... Delete all generated files"
+	@echo " help            ... Show this help message"
+.PHONY: help

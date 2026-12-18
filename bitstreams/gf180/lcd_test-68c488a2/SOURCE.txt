@@ -1,0 +1,5 @@
+design: RP2040 GPIOs -> ILI9341 LCD on J13 Bank3 (Doom's LCD pins), wires only (unused pads high-Z); bit 68c488a2 (md5 eaca4882)
+rtl: platform/gf180/lcd_test/rtl (top lcd_test_top), pins platform/gf180/lcd_test/syn/lcd_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous); wires SCK 15.9, MOSI 23.8, D/C 23.9, CS 19.7, RESET 19.8 ns
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh lcd_test-68c488a2 (recipe: build.sh; check: SHA256SUMS)

@@ -1,0 +1,10 @@
+design: st7735_bounce (upstream mole99/wsrun1-fpga-bringup e50c42c, Jonas K., Apache-2.0), RTL unchanged; SPI to the
+  RP2040 (GP9..13), sw0 = GP8, RGB LEDs as upstream; bit 56c528fd (md5 4daace3d); bounce_loops.bit c6ebdc64 (md5 75376c00)
+  = the same routing without the loop fix (A/B)
+rtl: platform/gf180/bounce/rtl (top st7735_bounce), pins platform/gf180/bounce/syn/bounce.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 10, timing model tt3v30 (fabric/fabulous),
+  --placer-heap-cell-placement-timeout 0; LC 446 / 480; seed 10 of 12 (nextpnr 4.65 .. 5.08 MHz)
+timing: nextpnr Fmax 4.99 MHz (all paths 1 clk); real: last pixel (text -> pixel_buffer, 1 clk) 5.01 MHz, rest of
+  the frame (step enable fan-out, 1 clk) 8.36 MHz; see platform/gf180/bounce/README.md
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh bounce-56c528fd (recipe: build.sh; check: SHA256SUMS)

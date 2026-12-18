@@ -1,0 +1,6 @@
+design: icache_fb_p4dp = RGB444 design 2 (own palette SRAM, I$ 4 KB, code in PSRAM); bit 43be1852
+rtl: rtl/ (in this repository, the reference copy): designs on greyhound-ihp-bringup (https://github.com/mole99/greyhound-ihp-bringup) commit ccd36b4, greyhound_v1/user_designs, changed in an unpublished fork
+top: x_p4dp_s15 (macro ICF_P4DP, seed_top.sv), nextpnr seed 15, pins icache_fb_v4.pcf + icache_fb_i2s_j13.pcf + icache_fb_pvga.pcf
+build: nix develop .#greyhound -c bitstreams/greyhound/build.sh p4dp-43be1852 (recipe: build.sh; check: SHA256SUMS)
+hiz: unused pads tied high-Z by the flow (common/tools/hiz_fasm.py on the routed fasm, P&R unchanged; checked by common/tools/hiz_check.py)
+loops: outputs of the 14 RegFiles + 7 MULADDs the design leaves free registered by the flow (common/tools/loop_fasm.py on the routed fasm, 35 config bits, P&R unchanged; checked by common/tools/loop_check.py); loops/ = the same routing without that patch (bit c736d509, the pin before the fix), board A/B only

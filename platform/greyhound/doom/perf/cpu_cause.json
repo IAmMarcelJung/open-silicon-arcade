@@ -1,0 +1,262 @@
+[
+ {
+  "step": "v1 baseline",
+  "cause": "PSRAM access",
+  "pct": 62.72
+ },
+ {
+  "step": "v1 baseline",
+  "cause": "XIP flash cache miss",
+  "pct": 30.6
+ },
+ {
+  "step": "v1 baseline",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 6.22
+ },
+ {
+  "step": "v1 baseline",
+  "cause": "SRAM access",
+  "pct": 0.36
+ },
+ {
+  "step": "v1 baseline",
+  "cause": "mul/div",
+  "pct": 0.08
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "cause": "PSRAM access",
+  "pct": 38.68
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "cause": "XIP flash cache miss",
+  "pct": 50.31
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 10.24
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "cause": "SRAM access",
+  "pct": 0.59
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "cause": "mul/div",
+  "pct": 0.13
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 10.9
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "XIP flash cache miss",
+  "pct": 47.2
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "PSRAM access",
+  "pct": 41.1
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "SRAM access",
+  "pct": 0.7
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "flash data read",
+  "pct": 0.0
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "peripheral",
+  "pct": 0.0
+ },
+ {
+  "step": "r0 ladder base",
+  "cause": "mul/div",
+  "pct": 0.1
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 10.8
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "XIP flash cache miss",
+  "pct": 53.0
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "PSRAM access",
+  "pct": 35.4
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "SRAM access",
+  "pct": 0.8
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "flash data read",
+  "pct": 0.0
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "peripheral",
+  "pct": 0.1
+ },
+ {
+  "step": "r1 reduced pixels",
+  "cause": "mul/div",
+  "pct": 0.1
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 9.9
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "XIP flash cache miss",
+  "pct": 52.6
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "PSRAM access",
+  "pct": 36.5
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "SRAM access",
+  "pct": 0.8
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "flash data read",
+  "pct": 0.0
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "peripheral",
+  "pct": 0.1
+ },
+ {
+  "step": "r2 rv32im libs",
+  "cause": "mul/div",
+  "pct": 0.2
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 13.7
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "XIP flash cache miss",
+  "pct": 34.9
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "PSRAM access",
+  "pct": 50.0
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "SRAM access",
+  "pct": 1.0
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "flash data read",
+  "pct": 0.0
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "peripheral",
+  "pct": 0.1
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "cause": "mul/div",
+  "pct": 0.2
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 12.2
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "XIP flash cache miss",
+  "pct": 27.3
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "PSRAM access",
+  "pct": 58.4
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "SRAM access",
+  "pct": 1.6
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "flash data read",
+  "pct": 0.0
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "peripheral",
+  "pct": 0.1
+ },
+ {
+  "step": "r4 c2 ISA",
+  "cause": "mul/div",
+  "pct": 0.3
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "instruction fetch (XIP hit)",
+  "pct": 13.8
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "XIP flash cache miss",
+  "pct": 31.9
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "PSRAM access",
+  "pct": 51.2
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "SRAM access",
+  "pct": 2.6
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "flash data read",
+  "pct": 0.1
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "peripheral",
+  "pct": 0.1
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "cause": "mul/div",
+  "pct": 0.3
+ }
+]

@@ -1,0 +1,131 @@
+{
+ "read_arc": {
+  "B_ADR0": {
+   "BD0": 9.035,
+   "BD1": 7.106,
+   "BD2": 9.268,
+   "BD3": 9.443
+  },
+  "B_ADR1": {
+   "BD0": 6.303,
+   "BD1": 5.609,
+   "BD2": 5.933,
+   "BD3": 7.809
+  },
+  "B_ADR2": {
+   "BD0": 7.814,
+   "BD1": 5.884,
+   "BD2": 7.259,
+   "BD3": 8.221
+  },
+  "B_ADR3": {
+   "BD0": 7.216,
+   "BD1": 4.903,
+   "BD2": 6.743,
+   "BD3": 6.15
+  },
+  "B_ADR4": {
+   "BD0": 7.415,
+   "BD1": 5.125,
+   "BD2": 7.276,
+   "BD3": 7.185
+  }
+ },
+ "loop_wires": 49,
+ "adr": {
+  "B_ADR0": {
+   "src": "BD0",
+   "ns": 29.472,
+   "path": [
+    "X4Y12.BD0",
+    "X4Y12.N1BEG2",
+    "X4Y11.N1END2",
+    "X4Y11.JS2BEG5",
+    "X4Y11.JS2END5",
+    "X4Y11.S2BEG5",
+    "X4Y12.S2MID5",
+    "X4Y12.S2BEGb5",
+    "X4Y13.S2END5",
+    "X4Y13.N2BEGb2",
+    "X4Y12.N2END2",
+    "X4Y12.JS2BEG1",
+    "X4Y12.JS2END1",
+    "X4Y12.S2BEG1",
+    "X4Y13.S2MID1",
+    "X4Y13.N2BEG6",
+    "X4Y12.N2MID6",
+    "X4Y12.J2MID_GHa_BEG0",
+    "X4Y12.J2MID_GHa_END0",
+    "X4Y12.B_ADR0"
+   ]
+  },
+  "B_ADR1": {
+   "src": "BD1",
+   "ns": 31.257,
+   "path": [
+    "X4Y12.BD1",
+    "X4Y12.S1BEG1",
+    "X4Y13.S1END1",
+    "X4Y13.N1BEG2",
+    "X4Y12.N1END2",
+    "X4Y12.JS2BEG5",
+    "X4Y12.JS2END5",
+    "X4Y12.S2BEG5",
+    "X4Y13.S2MID5",
+    "X4Y13.N2BEG2",
+    "X4Y12.N2MID2",
+    "X4Y12.J2MID_GHa_BEG1",
+    "X4Y12.J2MID_GHa_END1",
+    "X4Y12.B_ADR1"
+   ]
+  },
+  "B_ADR2": {
+   "src": 0,
+   "ns": null,
+   "path": null
+  },
+  "B_ADR3": {
+   "src": "BD3",
+   "ns": 14.666,
+   "path": [
+    "X4Y12.BD3",
+    "X4Y12.S1BEG3",
+    "X4Y13.S1END3",
+    "X4Y13.N1BEG0",
+    "X4Y12.N1END0",
+    "X4Y12.JS2BEG7",
+    "X4Y12.JS2END7",
+    "X4Y12.S2BEG7",
+    "X4Y13.S2MID7",
+    "X4Y13.N2BEG0",
+    "X4Y12.N2MID0",
+    "X4Y12.J2MID_GHa_BEG3",
+    "X4Y12.J2MID_GHa_END3",
+    "X4Y12.B_ADR3"
+   ]
+  },
+  "B_ADR4": {
+   "src": "BD0",
+   "ns": 20.106,
+   "path": [
+    "X4Y12.BD0",
+    "X4Y12.N1BEG2",
+    "X4Y11.N1END2",
+    "X4Y11.JS2BEG5",
+    "X4Y11.JS2END5",
+    "X4Y11.S2BEG5",
+    "X4Y12.S2MID5",
+    "X4Y12.S2BEGb5",
+    "X4Y13.S2END5",
+    "X4Y13.N2BEGb2",
+    "X4Y12.N2END2",
+    "X4Y12.B_ADR4"
+   ]
+  }
+ },
+ "taps": {
+  "probe_a_l.BD0": 23.02,
+  "probe_b_l.BD1": 11.222,
+  "probe_b_l.BD3": 12.6
+ }
+}

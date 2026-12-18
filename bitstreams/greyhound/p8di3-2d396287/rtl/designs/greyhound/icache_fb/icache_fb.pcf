@@ -1,0 +1,20 @@
+# icache_fb: TinyVGA on main-board J5 (as fabulous/constraints.pcf), QSPI Pmod on J6 (gpio16-23:
+# Pmod pin 1 D3, 2 CLK, 3 D0, 4 A1, 7 D1, 8 D2, 9 A0, 10 A2).
+set_io tinyvga_r[0] X0Y8/B
+set_io tinyvga_r[1] X0Y10/B
+set_io tinyvga_g[0] X0Y8/A
+set_io tinyvga_g[1] X0Y10/A
+set_io tinyvga_b[0] X0Y7/B
+set_io tinyvga_b[1] X0Y9/B
+set_io tinyvga_hs X0Y7/A
+set_io tinyvga_vs X0Y9/A
+set_io pmod_d[3] X0Y6/B
+set_io pmod_clk  X0Y6/A
+set_io pmod_d[0] X0Y5/B
+set_io pmod_a[1] X0Y5/A
+set_io pmod_d[1] X0Y4/B
+set_io pmod_d[2] X0Y4/A
+set_io pmod_a[0] X0Y3/B
+set_io pmod_a[2] X0Y3/A
+# FRAME_MARK toggle on Pmod J13 pin 1 (gpio24)
+set_io frame_mark X0Y2/B

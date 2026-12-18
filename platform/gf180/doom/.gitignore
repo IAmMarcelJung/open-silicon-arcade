@@ -1,0 +1,6 @@
+gen/
+emu/
+doom.elf
+doom.bin
+doom-full.bin
+*.tmp

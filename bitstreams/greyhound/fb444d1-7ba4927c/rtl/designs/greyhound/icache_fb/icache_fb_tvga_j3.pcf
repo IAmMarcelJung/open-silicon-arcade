@@ -1,0 +1,9 @@
+# TinyVGA in J3 = Bank0 (GPIO0-7): pins 1-4 R1 G1 B1 VS, 7-10 R0 G0 B0 HS
+set_io tinyvga_r[1] X0Y14/B
+set_io tinyvga_g[1] X0Y14/A
+set_io tinyvga_b[1] X0Y13/B
+set_io tinyvga_vs   X0Y13/A
+set_io tinyvga_r[0] X0Y12/B
+set_io tinyvga_g[0] X0Y12/A
+set_io tinyvga_b[0] X0Y11/B
+set_io tinyvga_hs   X0Y11/A

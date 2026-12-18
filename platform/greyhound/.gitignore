@@ -1,0 +1,4 @@
+local.mk
+sdk/tools/rvsim/rvsim
+.pico/
+flash-backup*.bin

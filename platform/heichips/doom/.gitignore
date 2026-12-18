@@ -1,0 +1,10 @@
+gen/
+emu/
+doom.elf
+doom.bin
+doom-full.bin
+*.tmp
+vsim/obj/
+vsim/run/
+tests/soft_math_test
+tests/fixeddiv_test

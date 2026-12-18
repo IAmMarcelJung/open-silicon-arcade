@@ -1,0 +1,7 @@
+build*/
+menu/build/
+menu/*.bin
+menu/*.elf
+flashwr/build/
+flashwr/*.bin
+flashwr/*.elf

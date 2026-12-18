@@ -1,0 +1,16 @@
+# M2 pins (tools/pin_search.py best of 61 orders: worst QSPI route 7 mux stages, read loop sck 3 + sdi <=4 tiles).
+# South row next to FazyRV (X0Y9): QSPI, then clock + reset.
+set_io qspi_sd[0]    X1Y10/A
+set_io qspi_sd[3]    X1Y10/B
+set_io qspi_sck_o    X1Y10/C
+set_io qspi_sd[2]    X1Y10/D
+set_io qspi_sd[1]    X2Y10/A
+set_io qspi_cs_rom_o X2Y10/B
+set_io qspi_cs_ram_o X2Y10/C
+set_io clk_i         X2Y10/D
+set_io rst_in        X3Y10/A
+set_io rst_logic_in  X3Y10/B
+# North row: LCD
+set_io lcd_sck_o     X1Y0/A
+set_io lcd_sdo_o     X1Y0/B
+set_io lcd_dc_o      X1Y0/C

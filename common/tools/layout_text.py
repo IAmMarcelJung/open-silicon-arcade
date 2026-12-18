@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""layout_text.py — place hot flash functions at XIP cache residues chosen on an rvsim run trace.
+
+  opt   --map MAP --trace TRAIN [--valid TRACE ...] --lib SO -o OUT   coordinate descent -> linker include OUT
+  check --map MAP --ld OUT                                             every listed function at its residue
+
+Cache (default the Greyhound XIP cache, 8 x 32 B direct-mapped, prefetch of the word after each taken jump;
+--line-bytes/--lines/--no-prefetch for another one, e.g. the gf180 nb I$ 16 x 128, see layout_eval.c):
+misses depend on each function's start address mod RES = line bytes x lines. Hot = >= HOT_PCT of the trace
+misses. Hot functions go first (link order) at their residues; the rest follows RES-aligned in link order,
+so its residues don't change with the pick. MAP/TRACE come from one build with an empty include.
+"""
+import argparse
+import ctypes
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pick_sram_text as pst  # noqa: E402
+
+XIP_LINE_BYTES, XIP_LINES = 32, 8
+RES = XIP_LINE_BYTES * XIP_LINES   # set by main() from the cache geometry
+RES_STEP = 4         # default residue search step (also fits 4-aligned asm sections)
+HOT_PCT = 0.05       # hot = >= this % of trace misses
+MAX_PASSES = 6
+TEXT_OUT = ".text"
+RE_ITEM = re.compile(r"^\. \+= \((0x[0-9A-Fa-f]+) - \.\) & 0x[0-9A-Fa-f]+; (\*\S*\(\S+\))")
+
+
+def text_sections(map_path):
+    secs, _ = pst.parse_map(map_path)
+    return sorted((s for s in secs if s.out == TEXT_OUT and s.size), key=lambda s: s.addr)
+
+
+class Model:
+    def __init__(self, fl, lib_path, geom):
+        self.fl, self.nf = fl, len(fl)
+        self.U32 = ctypes.c_uint32 * self.nf
+        self.lib = ctypes.CDLL(os.path.abspath(lib_path))
+        line_bytes, lines, prefetch = geom
+        if self.lib.set_geometry(line_bytes.bit_length() - 1, lines, int(prefetch)):
+            sys.exit("bad cache geometry %r" % (geom,))
+        self.lib.load_trace.restype = ctypes.c_long
+        self.lib.eval_dm.restype = ctypes.c_uint64
+        self.lib.eval_opt.restype = ctypes.c_uint64
+        self.orig = self.U32(*[s.addr for s in fl])
+        self.sizes = self.U32(*[s.size for s in fl])
+        self.t0 = fl[0].addr
+        self.align = pst.func_align(fl)
+
+    def load(self, path):
+        if self.lib.load_trace(path.encode(), self.nf, self.orig, self.sizes) < 0:
+            sys.exit("cannot read trace %s" % path)
+
+    def misses(self, base, per=None):
+        return self.lib.eval_dm(self.U32(*base), per, self.nf)
+
+    def place(self, hot, res):
+        """Bases as the generated include links them: hot at residues, then the rest 256-aligned."""
+        base, a = [0] * self.nf, self.t0
+        for i in hot:
+            a += (res[i] - a) % RES
+            base[i] = a
+            a += self.fl[i].size
+        a += (-a) % RES
+        hs = set(hot)
+        for i in range(self.nf):
+            if i not in hs:
+                a += (-a) % self.align
+                base[i] = a
+                a += self.fl[i].size
+        return base
+
+
+def cmd_opt(a):
+    fl = text_sections(a.map)
+    m = Model(fl, a.lib, (a.line_bytes, a.lines, not a.no_prefetch))
+    m.load(a.trace)
+    per = (ctypes.c_uint64 * m.nf)()
+    cur = m.misses(list(m.orig), per)
+    hot = [i for i in range(m.nf) if per[i] * 100.0 / cur >= a.hot_pct and fl[i].pattern()]
+    order = sorted(hot, key=lambda i: -per[i])
+    res = {i: fl[i].addr % RES for i in hot}
+    best = m.misses(m.place(hot, res))
+    print("link order %d misses; Belady OPT floor %.0f%%; %d hot functions"
+          % (cur, 100.0 * m.lib.eval_opt(m.orig) / cur, len(hot)))
+    t = time.time()
+    for p in range(MAX_PASSES):
+        moved = 0
+        for i in order:
+            keep, cand = res[i], []
+            for r in range(0, RES, a.res_step):
+                res[i] = r
+                cand.append((m.misses(m.place(hot, res)), r))
+            v, r = min(cand)
+            if v < best:
+                best, res[i], moved = v, r, moved + 1
+            else:
+                res[i] = keep
+        print("pass %d: %d misses (%+.2f%% vs link order), %d moved, %.0f s"
+              % (p, best, 100.0 * best / cur - 100, moved, time.time() - t))
+        if not moved:
+            break
+    base = m.place(hot, res)
+    pad = base[hot[-1]] + fl[hot[-1]].size if hot else m.t0
+    notes = ["train %+.1f%%" % (100.0 * best / cur - 100)]
+    for v in a.valid:
+        m.load(v)
+        c, o = m.misses(list(m.orig)), m.misses(base)
+        notes.append("%s %+.1f%%" % (os.path.basename(v), 100.0 * o / c - 100))
+        print("valid %s: link order %d, layout %d (%+.2f%%)" % (v, c, o, 100.0 * o / c - 100))
+    padding = sum(base[i] - (base[j] + fl[j].size) for j, i in zip([None] + hot[:-1], hot) if j is not None)
+    with open(a.out, "w") as f:
+        f.write("/* Generated by common/tools/layout_text.py (make text-layout): %d hot functions at cache residues (%d x %d B);\n"
+                " * trace misses %s; %d B padding. Needs .text : ALIGN(%d). Regenerate, don't edit. */\n"
+                % (len(hot), a.lines, a.line_bytes, ", ".join(notes), padding, RES))
+        w = len("%X" % (RES - 1))
+        for i in hot:
+            f.write(". += (0x%0*X - .) & 0x%X; %-40s /* %s */\n" % (w, res[i], RES - 1, fl[i].pattern(), fl[i].names()[0]))
+        f.write(". += (0x%0*X - .) & 0x%X;\n" % (w, 0, RES - 1))
+    print("%d hot functions, %d B padding, end %#x -> %s" % (len(hot), padding, pad, a.out))
+    return 0
+
+
+def cmd_check(a):
+    fl = text_sections(a.map)
+    at = {}
+    for s in fl:
+        at.setdefault(s.pattern(), s.addr)
+    bad = n = 0
+    for line in open(a.ld):
+        mm = RE_ITEM.match(line)
+        if not mm:
+            continue
+        n += 1
+        r, p = int(mm.group(1), 16), mm.group(2)
+        if p not in at or at[p] % RES != r:
+            bad += 1
+            print("text-check: %s at %s, want residue %#x" % (p, hex(at[p]) if p in at else "missing", r),
+                  file=sys.stderr)
+    print("text-check: %d of %d hot functions at their residue" % (n - bad, n))
+    return 1 if bad else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("opt")
+    p.add_argument("--map", required=True)
+    p.add_argument("--trace", required=True, help="training run trace (rvsim -R)")
+    p.add_argument("--valid", nargs="*", default=[], help="held-out run traces")
+    p.add_argument("--lib", required=True, help="layout_eval shared library")
+    p.add_argument("--hot-pct", type=float, default=HOT_PCT)
+    p.add_argument("--res-step", type=int, default=RES_STEP, help="residue search step in bytes")
+    p.add_argument("-o", "--out", required=True)
+    p = sub.add_parser("check")
+    p.add_argument("--map", required=True)
+    p.add_argument("--ld", required=True)
+    for p in sub.choices.values():
+        p.add_argument("--line-bytes", type=int, default=XIP_LINE_BYTES, help="cache line bytes (power of 2)")
+        p.add_argument("--lines", type=int, default=XIP_LINES, help="direct-mapped cache lines")
+        p.add_argument("--no-prefetch", action="store_true", help="no fetch of the word after a run")
+    a = ap.parse_args()
+    global RES
+    RES = a.line_bytes * a.lines
+    return {"opt": cmd_opt, "check": cmd_check}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

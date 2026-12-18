@@ -1,0 +1,4 @@
+# icache_fb_p8ds audio (Pmod J13 lower row = Pmod AMP2 1x6: J13.7 AIN, J13.8 GAIN, J13.10 ~SHUTDOWN)
+set_io audio    X1Y0/B
+set_io amp_gain X1Y0/A
+set_io amp_sd_n X2Y0/A

@@ -1,0 +1,20 @@
+design: gf180 Doom SoC for the decoder Pmod (qspi_flash_psram_pmod, 74AHC138 not fitted, A0 bridged to the flash CS, A2
+  to PSRAM U4's CS; pins.pcf); bit 1dee29ee (md5 9fe9e376)
+rtl: rtl/ (top nb_gf_top): nb_core.sv done_ex registered one clk early (I$ CEN off the combinational chain),
+  nb_icache.sv decode cycle (C_CHK registers the tag hit, ir_ok in C_CHK2: every path from SRAM Q gets 2 clks).
+  +1 clk per I$ lookup: Doom +4.4 % Mclk/frame (cycle-exact sim of the core, not in this repo)
+synth: yosys 0.68 synth_fabulous -nofsm, split around ABC script fabric/abc/area.abc; qspi_sck
+  flip-flop pinned to BEL X1Y8/F (common/tools/bel_pin.py); CLK port on the 6 GF_SRAM cells (common/tools/sram_clk.py)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 20, --placer-heap-cell-placement-timeout 0, placer timing model
+  wpclks = wpclk (worst LUT pin + tile clock map fabric/timing/clk_stitch_tt3v30.json) + setup arcs on the GF_SRAM
+  inputs (common/tools/sram_bels.py, liberty setup 1.2 ns; the fabric model has none);
+  LC 474 / 480, RegFile 9 / 12, MULADD 6 / 6, GF_SRAM 6 / 6
+timing: chosen from 96 seeds (sck pinned X1Y8 / X1Y10, 48 each), signed off with the ripple-clock model incl. pad
+  paths and the SRAM border (SRAM input setup, SRAM Q paths at 2 clks, tag Q -> hit_r at 1 clk): EFF 180.6 ns =
+  5.54 MHz (limit core; SRAM CEN 175.2, tag fetch 86.2)
+board (chip 1, 2026-12-09): 125/40 PASS, 125/24 = 5.21 MHz PASS (default firmware: demo gameplay ~2.5 s/frame =
+  0.400 fps), 125/23 = 5.43 MHz FAIL, 125/22 FAIL, 125/25 PASS. Model 2-6 % optimistic for this bit
+board (second die, 2026-12-16): 125/24 FAIL (hangs before the LCD start-up), 125/25 = 5.00 MHz PASS (900 s soak
+  with doom_dec_tied, same placement and routing). Use 125/24, or 125/25 on a die that fails 125/24 (PSRAM tCEM
+  floor 5.0 MHz)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh doom_dec-1dee29ee (recipe: build.sh; check: SHA256SUMS)

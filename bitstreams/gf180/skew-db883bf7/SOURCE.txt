@@ -1,0 +1,13 @@
+design: fabric clock-skew probe (platform/gf180/skew_test/README.md); skew.bit db883bf7 (md5 e8a8dfc8): up and down LUT
+  chains with a capture flop per row in columns X1, X3, X7 (all probe cells pinned, rtl/skew_probe.sv = syn/gen_probe.py),
+  per-tap sticky error flops read out over a UART to GP9, reset from GP10, all other pads high-Z
+rtl: platform/gf180/skew_test/rtl (top skew_test_top), pins platform/gf180/skew_test/syn/skew_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous); 381/480 LC; nextpnr
+  Fmax 3.25 MHz = the longest probe chain, by design
+timing (platform/gf180/skew_test/tools/skew_model.py, physical LUT pins, ideal clock and clock ripple k = 1): probe taps
+  77.9 .. 317.2 ns (12.84 .. 3.15 MHz); other paths single-clk <= 66.3 ns (15.1 MHz), 16-clk (tick enable) <= 10.5 ns
+  per clk; hold >= 11.3 ns. Per tap: predict.txt / predict.json (ideal clock, k = 0.3, k = 1)
+gates: unused pads high-Z (hiz_check: 48 pads), outputs of the 18 unused RegFiles / multipliers registered (loop_fasm.py,
+  30 features), loop_check OK (7 wire-only N2/S2 turnarounds at the bottom terminal, no LUT)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh skew-db883bf7 (recipe: build.sh; check: SHA256SUMS)

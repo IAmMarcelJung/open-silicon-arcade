@@ -1,0 +1,15 @@
+design: board check of common/tools/tie_fasm.py (writes into unused GF_SRAMs / RegFiles blocked), the A/B pair of the
+  retention test (platform/gf180/retention_test/README.md, chip-1 run 1: blank.bit 76 and lcd_test.bit 121 words written)
+lcd_test_tied.bit e3d3dfb3 (md5 0d843811): lcd_test (RP2040 GPIOs -> LCD wires, 0 LC) with the same placement and
+  routing as the pinned lcd_test-68c488a2 (the fasm before tie_fasm builds that bit exactly) + 36 tie features: the 6
+  SRAMs CEN = GWEN = VCC0, the 12 RegFiles W_en from a constant-0 wire (E2MID2 -> J2MID_CDa_BEG1, J2MID_CDa_END1 -> W_en)
+blank_tied.bit 101bc9c3 (md5 7cfb62a2): retention's blank.bit (pinned b37ca7b8, rebuilt exactly) + the same 36 ties;
+  unused-block loops still NOT registered (only the ties differ from blank.bit)
+rtl: platform/gf180/lcd_test/rtl (top lcd_test_top), pins platform/gf180/lcd_test/syn/lcd_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous)
+gates: hiz_check 48 pads, loop_check OK (also on the tied fasm), tie_check OK on both (18 free blocks: SRAM CEN = GWEN
+  = 1, RegFile W_en = 0 by constant propagation; base fasm kept whole, no design wire or used-cell default chain moved)
+board (chip 1): the tied ones changed as many words as the untied ones (blank_tied 47, lcd_test_tied 74; load chains
+  31..99): the writes happen during the load, the ties do not help (retention_test/README.md)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh tieoff-e3d3dfb3 (recipe: build.sh with TIE=1; check: SHA256SUMS)

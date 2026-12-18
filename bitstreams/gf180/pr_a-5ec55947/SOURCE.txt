@@ -1,0 +1,7 @@
+design: pr_test variant A (VARIANT = 0), gf180 partial reconfiguration test; bit 5ec55947 (md5 bf0502e8); 335 LC
+rtl: platform/gf180/pr_test/rtl (top pr_test_top), pins platform/gf180/rf_test/syn/rf_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous),
+  --placer-heap-cell-placement-timeout 0; nextpnr Fmax 6.59 MHz; same netlist, seed and pins as pr_b: only the 8 LUT
+  INITs differ (u.g_lut[0..7] at X3Y1/G X1Y4/G X1Y4/B X5Y3/A X2Y1/A X2Y2/C X5Y1/G X5Y1/F)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh pr_a-5ec55947 (recipe: build.sh; check: SHA256SUMS)

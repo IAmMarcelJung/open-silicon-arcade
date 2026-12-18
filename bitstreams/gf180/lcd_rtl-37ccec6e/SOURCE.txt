@@ -1,0 +1,10 @@
+design: LCD RTL test: Doom's gf_periph (PAL = 1) driven by lcd_rtl_seq (ILI9341 start-up with Doom's values, palette,
+  clear, test picture forever, CRC of the LCD bits per frame on a UART to GP9); Doom's LCD / reset / debug pins; bit 37ccec6e (md5 c416b14c)
+rtl: platform/gf180/lcd_rtl/rtl (top lcd_rtl_top) + bitstreams/gf180/doom_dec-1dee29ee/rtl/gf_periph.sv (unchanged),
+  pins platform/gf180/lcd_rtl/syn/lcd_rtl.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 6, timing model tt3v30 (fabric/fabulous),
+  --placer-heap-cell-placement-timeout 0; LC 461 / 480, GF_SRAM 1 / 6; best of 12 seeds (6.49 .. 8.30 MHz)
+timing: nextpnr Fmax 8.30 MHz (LCD SCK = clk / 2 = 4.15 MHz); worst paths ~120 ns: reset release fan-out,
+  spi_busy -> sequencer state, gf_periph's palette SPI counter (cnt -> ld_q)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh lcd_rtl-37ccec6e (recipe: build.sh; check: SHA256SUMS)

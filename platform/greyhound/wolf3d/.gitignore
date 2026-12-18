@@ -1,0 +1,5 @@
+obj/
+gen/
+emu/
+*.elf
+*.bin

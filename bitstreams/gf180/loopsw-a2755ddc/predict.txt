@@ -1,0 +1,46 @@
+# loopsw_test model (tt3v30, physical LUT pins). D = ideal-clock path ns; T(c) = fail period ns with the clock ripple scaled by c; f MHz
+ruler tap      D   dclk   T(c=0.0)  f(c=0.0)   T(c=1.0)  f(c=1.0)
+near    0   33.8   2.04      33.8    29.61      31.7    31.52
+near    1   60.2   2.04      60.2    16.61      58.2    17.19
+near    2   73.8   2.04      73.8    13.55      71.8    13.94
+near    3   90.7   2.04      90.7    11.02      88.7    11.27
+near    4  110.9   2.04     110.9     9.02     108.9     9.19
+near    5  132.0   2.04     132.0     7.58     129.9     7.70
+near    6  144.8   2.04     144.8     6.91     142.8     7.00
+near    7  166.6   2.04     166.6     6.00     164.6     6.08
+near    8  188.3   2.04     188.3     5.31     186.2     5.37
+near    9  219.9   2.04     219.9     4.55     217.8     4.59
+near   10  236.3   2.04     236.3     4.23     234.2     4.27
+near   11  252.6   2.04     252.6     3.96     250.5     3.99
+far     0   33.5  -2.04      33.5    29.89      35.5    28.17
+far     1   57.1  -2.04      57.1    17.52      59.1    16.91
+far     2   74.2  -2.04      74.2    13.48      76.2    13.12
+far     3   92.2  -2.04      92.2    10.84      94.3    10.61
+far     4  112.3  -2.04     112.3     8.90     114.3     8.75
+far     5  134.8  -2.04     134.8     7.42     136.8     7.31
+far     6  146.6  -2.04     146.6     6.82     148.6     6.73
+far     7  164.4  -2.04     164.4     6.08     166.5     6.01
+far     8  185.6  -2.04     185.6     5.39     187.6     5.33
+far     9  204.9  -2.04     204.9     4.88     206.9     4.83
+far    10  228.0  -2.04     228.0     4.39     230.0     4.35
+far    11  244.3  -2.04     244.3     4.09     246.3     4.06
+# control c=0.0: Fmax 12.73 MHz; single-clk slowest 78.5 ns (12.73 MHz) u.en_end -> u.chk[4].SR [X2Y4 X2Y8:I0@26.9 X5Y5:SR@77.7]
+#   16-clk slowest 191.6 ns (83.50 MHz) u.idx[3] -> u.uart_tx.I1 [X5Y9 X5Y8:I1@35.3 X3Y6:I1@70.4 X5Y4:I1@97.5 X5Y4:I2@113.9 X3Y3:I0@148.2 X2Y4:I0@171.0 X2Y4:I1@190.8]
+#   min hold slack 15.28 ns u.wpend -> u.wgo.I0 [X1Y7 X1Y6:I0@14.2]
+# control c=1.0: Fmax 12.40 MHz; single-clk slowest 80.6 ns (12.40 MHz) u.en_end -> u.idx[4].EN [X2Y4 X2Y5:I1@18.4 X5Y10:EN@67.9]
+#   16-clk slowest 181.4 ns (88.19 MHz) u.idx[3] -> u.uart_tx.I1 [X5Y9 X5Y8:I1@35.3 X3Y6:I1@70.4 X5Y4:I1@97.5 X5Y4:I2@113.9 X3Y3:I0@148.2 X2Y4:I0@171.0 X2Y4:I1@190.8]
+#   min hold slack 10.30 ns stk_near[9] -> u.n16[9].I0 [X5Y11 X5Y7:I0@17.7]
+# loop model (tt3v30 route + read arc, inertial): per content set, grouped over the 8 start states
+# route ns: B_ADR0 29.5 B_ADR1 31.3 B_ADR3 14.7 B_ADR4 20.1; read arc ns B_ADRx -> BDx: B_ADR0 9.0 B_ADR1 5.6 B_ADR3 6.2 B_ADR4 7.4
+set          period ns   BD0 M rise/s   BD1 M rise/s   BD3 M rise/s   starts
+still0             0.0           0.00           0.00           0.00   0 1 2 3 4 5 6 7
+still7             0.0           0.00           0.00           0.00   0 1 2 3 4 5 6 7
+ring_b0           77.0          13.00           0.00           0.00   0 1 2 3 4 5 6 7
+ring_b0_b4        55.0          18.20           0.00           0.00   0 1 2 3 4 5 6 7
+ring_b1           73.7           0.00          13.60           0.00   0 1 2 3 4 5 6 7
+ring_b3           41.6           0.00           0.00          24.00   0 1 2 3 4 5 6 7
+ring_all          77.0          13.00          13.00          19.50   0 1 2 3 4 5 6 7
+gray4            148.3           6.70           6.70           0.00   0 1 2 3 4 5 6 7
+gray6            195.1           5.10           5.10           5.10   0 1 2 3 4 5 6 7
+gray8            269.9           7.40           3.70           3.70   0 1 2 3 4 5 6 7
+race3             79.5          12.60          12.60          12.60   0 1 2 3 4 5 6 7

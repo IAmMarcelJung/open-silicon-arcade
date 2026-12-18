@@ -1,0 +1,6 @@
+gen/
+emu/
+emu.rvsim.txt
+# build outputs (make clean removes them)
+doom*.bin
+doom.elf

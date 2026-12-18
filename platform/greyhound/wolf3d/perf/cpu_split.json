@@ -1,0 +1,682 @@
+[
+ {
+  "step": "stock port",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 39.56
+ },
+ {
+  "step": "stock port",
+  "subsystem": "wall columns",
+  "pct": 28.66
+ },
+ {
+  "step": "stock port",
+  "subsystem": "sprites",
+  "pct": 8.16
+ },
+ {
+  "step": "stock port",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 14.31
+ },
+ {
+  "step": "stock port",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "stock port",
+  "subsystem": "video out (fb)",
+  "pct": 7.77
+ },
+ {
+  "step": "stock port",
+  "subsystem": "memory copy",
+  "pct": 0.15
+ },
+ {
+  "step": "stock port",
+  "subsystem": "game logic + rest",
+  "pct": 1.39
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 29.53
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "wall columns",
+  "pct": 20.01
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "sprites",
+  "pct": 13.5
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 22.5
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 12.09
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "memory copy",
+  "pct": 0.24
+ },
+ {
+  "step": "ray caster in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 2.13
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 25.03
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "wall columns",
+  "pct": 12.44
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "sprites",
+  "pct": 16.73
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 27.89
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "video out (fb)",
+  "pct": 14.99
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "memory copy",
+  "pct": 0.3
+ },
+ {
+  "step": "rays for shown columns",
+  "subsystem": "game logic + rest",
+  "pct": 2.62
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 40.97
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "wall columns",
+  "pct": 15.62
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "sprites",
+  "pct": 18.95
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 16.88
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "video out (fb)",
+  "pct": 2.57
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "memory copy",
+  "pct": 0.48
+ },
+ {
+  "step": "3D view at fb size",
+  "subsystem": "game logic + rest",
+  "pct": 4.53
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 29.21
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "wall columns",
+  "pct": 12.56
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "sprites",
+  "pct": 36.28
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 4.35
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "strip compose + fb writes",
+  "pct": 8.91
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "video out (fb)",
+  "pct": 2.93
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "memory copy",
+  "pct": 0.55
+ },
+ {
+  "step": "view composed in SRAM strips",
+  "subsystem": "game logic + rest",
+  "pct": 5.21
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 27.77
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "wall columns",
+  "pct": 13.18
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "sprites",
+  "pct": 36.91
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 5.15
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 6.67
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 3.48
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "memory copy",
+  "pct": 0.65
+ },
+ {
+  "step": "renderer scalars in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 6.19
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 28.12
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "wall columns",
+  "pct": 14.11
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "sprites",
+  "pct": 39.53
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.02
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "strip compose + fb writes",
+  "pct": 7.15
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "video out (fb)",
+  "pct": 3.74
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "memory copy",
+  "pct": 0.7
+ },
+ {
+  "step": "no per-frame visibility clear",
+  "subsystem": "game logic + rest",
+  "pct": 6.63
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 47.97
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "wall columns",
+  "pct": 20.58
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "sprites",
+  "pct": 14.96
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.02
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 5.45
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "memory copy",
+  "pct": 1.02
+ },
+ {
+  "step": "sprite scaler in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 10.0
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 50.33
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "wall columns",
+  "pct": 20.65
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "sprites",
+  "pct": 14.73
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.02
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "video out (fb)",
+  "pct": 3.23
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "memory copy",
+  "pct": 1.08
+ },
+ {
+  "step": "status bar rows only",
+  "subsystem": "game logic + rest",
+  "pct": 9.96
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 37.34
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "wall columns",
+  "pct": 23.48
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "sprites",
+  "pct": 16.53
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.03
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 3.67
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "memory copy",
+  "pct": 1.23
+ },
+ {
+  "step": "wall hits in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 17.72
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 36.66
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "wall columns",
+  "pct": 23.3
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "sprites",
+  "pct": 17.67
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.03
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 3.22
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "memory copy",
+  "pct": 1.18
+ },
+ {
+  "step": "hot scalars in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 17.94
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 39.74
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "wall columns",
+  "pct": 24.83
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "sprites",
+  "pct": 19.13
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.03
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "video out (fb)",
+  "pct": 3.49
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "memory copy",
+  "pct": 1.27
+ },
+ {
+  "step": "demo tic wait off (measurement)",
+  "subsystem": "game logic + rest",
+  "pct": 11.51
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 39.1
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "wall columns",
+  "pct": 24.76
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "sprites",
+  "pct": 19.57
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.14
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "video out (fb)",
+  "pct": 3.57
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "memory copy",
+  "pct": 1.3
+ },
+ {
+  "step": "coarse visibility bitmap",
+  "subsystem": "game logic + rest",
+  "pct": 11.56
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 39.17
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "wall columns",
+  "pct": 25.38
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "sprites",
+  "pct": 18.62
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.17
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "strip compose + fb writes",
+  "pct": 0.0
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "video out (fb)",
+  "pct": 3.03
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "memory copy",
+  "pct": 1.4
+ },
+ {
+  "step": "status bar rectangle",
+  "subsystem": "game logic + rest",
+  "pct": 12.23
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 22.71
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "wall columns",
+  "pct": 27.58
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "sprites",
+  "pct": 19.14
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.16
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "strip compose + fb writes",
+  "pct": 8.82
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "video out (fb)",
+  "pct": 3.3
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "memory copy",
+  "pct": 1.5
+ },
+ {
+  "step": "SRAM repick",
+  "subsystem": "game logic + rest",
+  "pct": 16.79
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 23.3
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "wall columns",
+  "pct": 27.26
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "sprites",
+  "pct": 18.99
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.18
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "strip compose + fb writes",
+  "pct": 9.09
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "video out (fb)",
+  "pct": 3.34
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "memory copy",
+  "pct": 1.47
+ },
+ {
+  "step": "wall heights in SRAM",
+  "subsystem": "game logic + rest",
+  "pct": 16.37
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "ray casting (ThreeDRefresh incl. inlined parts)",
+  "pct": 23.77
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "wall columns",
+  "pct": 25.58
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "sprites",
+  "pct": 19.5
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "floor/ceiling + clears (memset)",
+  "pct": 0.18
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "strip compose + fb writes",
+  "pct": 9.33
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "video out (fb)",
+  "pct": 3.4
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "memory copy",
+  "pct": 1.5
+ },
+ {
+  "step": "wall post pointer loop",
+  "subsystem": "game logic + rest",
+  "pct": 16.74
+ }
+]

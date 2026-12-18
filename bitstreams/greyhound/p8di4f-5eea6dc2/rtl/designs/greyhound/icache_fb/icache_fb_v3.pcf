@@ -1,0 +1,23 @@
+# icache_fb pin plan v3 (p8dn3 / p8di3, user 2026-11-19): TinyVGA on main-board J5, QSPI Pmod on J6 (as icache_fb.pcf);
+# J13 = bank 3: J13.1 (GPIO24) FRAME_MARK toggle (plan v1 pin), J13.2 / J13.3 (GPIO25 / 26) push buttons (plain inputs,
+# external pull-ups); J3 = bank 0 belongs to the audio Pmod I2S2 (icache_fb_i2s.pcf, plan v1 audio pins). v2 (I2S2 in J13)
+# put the i2s core into the VGA / QSPI corner and cost the VGA counters their slack.
+set_io tinyvga_r[0] X0Y8/B
+set_io tinyvga_r[1] X0Y10/B
+set_io tinyvga_g[0] X0Y8/A
+set_io tinyvga_g[1] X0Y10/A
+set_io tinyvga_b[0] X0Y7/B
+set_io tinyvga_b[1] X0Y9/B
+set_io tinyvga_hs X0Y7/A
+set_io tinyvga_vs X0Y9/A
+set_io pmod_d[3] X0Y6/B
+set_io pmod_clk  X0Y6/A
+set_io pmod_d[0] X0Y5/B
+set_io pmod_a[1] X0Y5/A
+set_io pmod_d[1] X0Y4/B
+set_io pmod_d[2] X0Y4/A
+set_io pmod_a[0] X0Y3/B
+set_io pmod_a[2] X0Y3/A
+set_io frame_mark X0Y2/B
+set_io btn[0]     X0Y2/A
+set_io btn[1]     X0Y1/B

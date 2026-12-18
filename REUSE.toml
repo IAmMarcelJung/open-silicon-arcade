@@ -1,0 +1,112 @@
+# REUSE.toml: copyright and licence of the files without their own SPDX header (https://reuse.software).
+# precedence "closest": a file's own SPDX lines win; these annotations fill what a file does not state.
+# More specific annotations come later: the last matching one applies. engines/* are submodules (own licences).
+version = 1
+
+# Everything written for this repository (platform layers, common/, tools, docs, generated tables, measurements).
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Marcel Jung"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Greyhound chip firmware parts from mole99/greyhound-ihp-v1 (BSP, make fragments, rvsim's base), modified here.
+[[annotations]]
+path = "platform/greyhound/sdk/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Leo Moser", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Board helpers from mole99/greyhound-ihp-bringup.
+[[annotations]]
+path = "platform/greyhound/sdk/board/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Leo Moser", "2025 Stefan Huwar", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# micropython-winbond 0.5.4 (brainelectronics), based on crizeo's MicroPython forum code.
+[[annotations]]
+path = "platform/greyhound/sdk/board/winbond.py"
+precedence = "closest"
+SPDX-FileCopyrightText = "2022 brainelectronics and contributors"
+SPDX-License-Identifier = "MIT"
+
+# Efabless EF_UART driver (via greyhound-ihp-v1).
+[[annotations]]
+path = "platform/greyhound/sdk/bsp/drivers/EF_UART/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2024 Efabless Corp."
+SPDX-License-Identifier = "Apache-2.0"
+
+# picorv32 firmware/makehex.py (public-domain dedication, via greyhound-ihp-v1).
+[[annotations]]
+path = "platform/greyhound/sdk/makehex.py"
+precedence = "closest"
+SPDX-FileCopyrightText = "Claire Xenia Wolf (picorv32)"
+SPDX-License-Identifier = "LicenseRef-PublicDomain"
+
+# heichips25-fazyrv-exotiny sim/firmware/riscv.ld (4c1aee8), adapted.
+[[annotations]]
+path = ["platform/heichips/rvsim/calib/riscv.ld", "platform/heichips/fabric/m4/sim/riscv.ld",
+        "platform/heichips/fabric/m4/unit/riscv.ld"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Meinhard Kissich", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# HeiChips/heichips25-tapeout user_designs/makefile.include (000939e), adapted.
+[[annotations]]
+path = "platform/heichips/fabric/m4/fabric/makefile.include"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 HeiChips contributors", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+# Font bitmaps rendered from DejaVu (Bitstream Vera licence; DejaVu changes are public domain).
+[[annotations]]
+path = ["common/menu/font8x16.h", "common/menu/menu_tagline.h"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2003 Bitstream, Inc."
+SPDX-License-Identifier = "Bitstream-Vera"
+
+# FABulous logo, FPGA-Research/FABulous docs/source/figs/FABulouslogo_wide_2.png at b0dafca (2024-07-17).
+[[annotations]]
+path = "common/menu/logos/fabulous.png"
+precedence = "override"
+SPDX-FileCopyrightText = "FABulous contributors (FPGA-Research)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# DI-OWAS project logo (DI-OWAS GitHub organisation, Apache-2.0 project).
+[[annotations]]
+path = "common/menu/logos/di-owas.png"
+precedence = "override"
+SPDX-FileCopyrightText = "DI-OWAS project"
+SPDX-License-Identifier = "Apache-2.0"
+
+# st7735_bounce design and testbenches from mole99/wsrun1-fpga-bringup (e50c42c), copied unchanged.
+[[annotations]]
+path = ["platform/gf180/bounce/rtl/**", "platform/gf180/bounce/sim/upstream/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Jonas K."
+SPDX-License-Identifier = "Apache-2.0"
+
+# Pinned eFPGA bitstream headers: vga_framebuffer_periph by Leo Moser; the other designs build on its fabric
+# interface (greyhound-ihp-bringup, Apache-2.0).
+[[annotations]]
+path = "bitstreams/**"
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Leo Moser", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "bitstreams/greyhound/vga_framebuffer_periph-*/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2025 Leo Moser"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Wolf3D page manager on flash, derived from Wolf4SDL id_pm.cpp (GPL). Annotated here, not in the file: its line
+# numbers reach the image (CHECKMALLOCRESULT prints __LINE__).
+[[annotations]]
+path = "platform/greyhound/wolf3d/id_pm_flash.cpp"
+precedence = "override"
+SPDX-FileCopyrightText = ["1992 id Software, Inc.", "2008 Moritz \"Ripper\" Kroll and Wolf4SDL contributors",
+                          "2026 Marcel Jung"]
+SPDX-License-Identifier = "GPL-2.0-or-later"

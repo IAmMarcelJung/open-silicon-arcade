@@ -1,0 +1,22 @@
+design: fabric clock-skew probe v2b (platform/gf180/skew2_test/README.md "v2b"); skew2b.bit cdd89b2c (md5 928f51f4):
+  skew2-0c016a66 with two changes (SKEW2_VARIANT=v2b): ring L moved from X2Y6-Y7 to X2Y1-Y2, the top of its column
+  (no flop downstream of it on the clock ripple); two twin window modes aL0n / aL3n right after aL0 / aL3 with the same
+  controls (nothing but acc changes at their window start). Probe cells, ring V, control RTL, pins as skew2; all probe
+  and ring cells pinned (rtl/skew2b_probe.sv, rtl/skew2b_modes.sv = syn/gen_probe.py); per-tap sticky error flops
+  + the edge count read out over a UART to GP9, reset from GP10, all other pads high-Z
+rtl: platform/gf180/skew2_test/rtl (top skew2_test_top), pins platform/gf180/skew_test/syn/skew_test.pcf (as skew)
+synth: yosys 0.68 synth_fabulous -nofsm -nordff (its own LUT mapping; the mode decode stays logic after the mode
+  register)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 2 --ignore-loops (the two rings), timing model tt3v30
+  (fabric/fabulous); 448/480 LC; nextpnr Fmax 2.12 MHz = a path through a ring cut open, by design. Seed 2 of 1..9:
+  control-path margin at k = 1 as skew2 (72.0 ns; seed 3 70.3 ns). In every seed the router takes 7 of ring L's
+  in-tile hops in Y1 through the north terminal (X2Y0)
+timing (platform/gf180/skew2_test/tools/skew2_model.py, physical LUT pins, ideal clock and clock ripple k = 1): probe
+  taps 34.8 .. 267.7 ns ideal clock; other paths single-clk <= 61.5 ns (16.26 MHz) at k = 0, <= 72.0 ns (13.89 MHz)
+  at k = 1 (rst -> bc SR), 16-clk (tick enable) <= 12.6 ns per clk; hold >= 11.3 ns; ring V period 781.1 ns
+  (1.280 MHz), ring L 567.7 ns (1.761 MHz: 7 in-tile, 7 terminal, 2 vertical hops). Per tap and pad length:
+  predict.txt / predict.json (+ rings, path elements of the launch-row taps, terminal turnarounds per path)
+gates: unused pads high-Z (hiz_check: 48 pads), outputs of the 18 unused RegFiles / multipliers registered (loop_fasm.py,
+  30 features), loop_check OK: 5 combinational loops = the 2 rings (enable-gated, off by default and while the chains
+  are measured) + 3 wire-only N2/S2 turnarounds in X4..X6 Y11 (16 wires each, no LUT: hold a level, cannot oscillate)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh skew2b-cdd89b2c (recipe: build.sh; check: SHA256SUMS)

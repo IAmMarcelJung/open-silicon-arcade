@@ -1,0 +1,9 @@
+design: pr_test variant B (VARIANT = 1): pr_a with the 8 swappable LUT INITs inverted; bit 7e34ee86 (md5 011ba956)
+rtl, synth, pnr: as pr_a-5ec55947 (seed 1, nextpnr Fmax 6.59 MHz)
+packets (platform/gf180/pr_test/tools/bit_partial.py, from the pinned pr_a.bit and this pr_b.bit; one CS-low transfer
+  each, gf180_board.load_partial):
+  pr_a2b.bin   all 10 differing frames (X1 f15,18; X2 f17-19; X3 f15; X5 f15,16,18,19), content B: LUT mask -> ff
+  pr_b2a.bin   the same frames, content A: LUT mask -> 00
+  pr_c3_b.bin  column X3 only (one frame, f15), content B: LUT 0 -> B (mask bit 01)
+  pr_empty.bin sync + desync, no frame
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh pr_b-7e34ee86 (needs the pinned pr_a-*; check: SHA256SUMS)

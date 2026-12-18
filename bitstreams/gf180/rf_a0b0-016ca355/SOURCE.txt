@@ -1,0 +1,6 @@
+design: rf_test async read (AD_reg = BD_reg = 0), gf180 RegFile first-silicon test (all 12 RegFile_32x4 BEL-pinned X4Y1..Y12); bit 016ca355 (md5 ed297fd2)
+rtl: platform/gf180/rf_test/rtl (top rf_test_top, AREG BREG DUMP = 0 0 0), pins platform/gf180/rf_test/syn/rf_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 4, timing model tt3v30 (fabric/fabulous),
+  --placer-heap-cell-placement-timeout 0; best of 4 seeds, nextpnr Fmax 10.73 MHz
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh rf_a0b0-016ca355 (recipe: build.sh; check: SHA256SUMS)

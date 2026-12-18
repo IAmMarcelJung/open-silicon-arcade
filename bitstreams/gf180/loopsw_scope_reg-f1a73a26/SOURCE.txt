@@ -1,0 +1,16 @@
+design: loopsw_scope with the RegFile X4Y12 port B read registered (platform/gf180/loopsw_test/README.md "Scope
+  packages"); loopsw_scope_reg.bit f1a73a26 (md5 3ab96874): loopsw_top with SCOPE = 1, BD_REG = 1. The fasm is
+  loopsw_scope-84193451's plus the one feature X4Y12.A.BD_reg (same netlist otherwise, same seed, placement and routing):
+  the loop state steps once per fabric clk (s -> g[s]), no combinational loop. Pads as loopsw_scope (copies on J5)
+rtl: platform/gf180/loopsw_test/rtl (top loopsw_top, chparam SCOPE 1 BD_REG 1), pins platform/gf180/loopsw_test/syn/loopsw_scope.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 11, timing model tt3v30, --pre-route syn/lock_route.py
+  --ignore-loops; 324/480 LC
+patch: tools/loopsw_fasm.py --reg: loop and taps patched and checked on the fasm without BD_reg (the same wires and
+  routes as loopsw), then: no combinational loop through X4Y12/A in the final fasm
+timing (tools/loopsw_model.py): control Fmax 12.30 / 12.22 MHz (ideal clock / ripple c = 1), hold >= 12.0 ns
+loop (tools/loopsw_predict.py --reg, key "loop_reg"): cycle length in clk and rises per clk per bit, e.g. ring_b0 2 clk
+  (BD0 at f_clk / 2), gray4 4 clk, gray6 6 clk, gray8 8 clk; one step (route + read arc) 39.1 ns: clean steps below
+  25.6 MHz (upper bound; RegFile clk-to-q and setup not in the model)
+gates: hiz_check 48 pads, loop_fasm 28 features, loop_check OK (2 combinational loops: the routing rings only)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh loopsw_scope_reg-f1a73a26 (recipe: build.sh; check: SHA256SUMS)

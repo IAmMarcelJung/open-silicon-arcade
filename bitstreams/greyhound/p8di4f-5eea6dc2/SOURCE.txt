@@ -1,0 +1,6 @@
+design: icache_fb_p8di4f = p8di3 core on pin plan v4, TinyVGA in J5, CODE_BITS 18; bit 5eea6dc2
+rtl: rtl/ (in this repository, the reference copy): designs on greyhound-ihp-bringup (https://github.com/mole99/greyhound-ihp-bringup) commit ccd36b4, greyhound_v1/user_designs, changed in an unpublished fork
+top: x_p8di4fr_s1 (macro ICF_P8DI4, seed_top.sv), nextpnr seed 1, pins icache_fb_v4.pcf + icache_fb_i2s_j13.pcf + icache_fb_tvga_j5.pcf
+build: nix develop .#greyhound -c bitstreams/greyhound/build.sh p8di4f-5eea6dc2 (recipe: build.sh; check: SHA256SUMS)
+hiz: unused pads tied high-Z by the flow (common/tools/hiz_fasm.py on the routed fasm, P&R unchanged; checked by common/tools/hiz_check.py)
+loops: outputs of the 14 RegFiles + 7 MULADDs the design leaves free registered by the flow (common/tools/loop_fasm.py on the routed fasm, 35 config bits, P&R unchanged; checked by common/tools/loop_check.py); loops/ = the same routing without that patch (bit 8a624a94, the pin before the fix), board A/B only

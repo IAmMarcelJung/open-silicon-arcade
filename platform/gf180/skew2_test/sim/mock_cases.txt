@@ -1,0 +1,11 @@
+nominal s=1.0 k=0.0
+v1like s=0.83 k=1.3 a=50
+activity s=0.85 k=1.0 a=10 aall=40 droop=0.03
+pad s=0.85 k=1.0 a=20 p=8 r=0.8
+term s=0.85 k=1.0 a=20 t=12
+ring s=0.9 k=1.0 dring=5 r=1.2 droop=0.05
+crc s=0.85 k=1.0 a=30 fault=crc
+board s=0.71 k=2.2 a=30 r=0.8 fault=lmode,glitch
+board2b variant=v2b s=0.71 k=2.2 a=30 r=0.8 fault=glitch
+event2b variant=v2b s=0.71 k=2.2 a=30 r=0.8 fault=event
+bands2b variant=v2b s=0.71 k=2.2 a=30 r=0.8 fault=event call=bands

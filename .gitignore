@@ -1,0 +1,12 @@
+# Game data never goes into git.
+*.wad
+*.WAD
+*.wl1
+*.WL1
+*.wl6
+*.WL6
+# Local settings (GREYHOUND_FW path etc.)
+local.mk
+# Python bytecode (embeds local paths)
+__pycache__/
+*.pyc

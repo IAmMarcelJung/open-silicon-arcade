@@ -1,0 +1,22 @@
+Greyhound eFPGA flow files for bitstreams/greyhound/build.sh: only the files the flow reads (strace of a full
+build.sh run of all 8 designs), copied unchanged from greyhound-ihp-bringup
+(https://github.com/mole99/greyhound-ihp-bringup) commit ccd36b4fc16bc4be840aaefe130f3c42667b7d66,
+greyhound_v1/user_designs/<same path> (Apache-2.0, Leo Moser and contributors; several files come from the FABulous
+user-design template, Apache-2.0):
+
+  fabulous/.FABulous/pips.txt    10782089 B  nextpnr fabulous uarch: routing graph
+  fabulous/.FABulous/bel.v2.txt    399789 B  nextpnr fabulous uarch: BELs
+  fabulous/bitStreamSpec.bin     12808163 B  scripts/bit_gen.py: FASM feature -> config bit map (pickle)
+  fabulous/constraints.pcf           4007 B  default pins (designs without their own pcf)
+  techmap/{arith,cells,ff,io,latches,regfile}_map.v, primitives/{prims,extra_primitives,primitive_wrappers}.v,
+  memlib/ram_regfile.txt             yosys synth_fabulous maps / primitives
+  scripts/bit_gen.py, scripts/bit_to_header.py   FASM -> .bit, .bit -> C header
+
+The FABulous fabric itself (eFPGA.v, the fabric CSVs) is not needed for bitstreams. pips/bel/bitStreamSpec are
+FABulous outputs of the Greyhound fabric (greyhound-ihp-v1 ip/fabulous_fabric/fabric_ihp) plus the designer's
+I0mux fix in the bringup copy; they are copied, not regenerated (that needs the FABulous release of the tape-out).
+
+makefile.include: greyhound-ihp-bringup user_designs/makefile.include (Leo Moser, Apache-2.0) with the changes the
+designs here need (pre-place script, timing-model switch), made in an unpublished fork.
+tools: yosys 0.68 + nextpnr-generic 9691ce8c (FABulous uarch) + fasm 0.0.2, the pins of greyhound-ihp-bringup
+user_designs/flake.nix (nix-eda 7.8.0); flake.nix reproduces them (same Nix store paths).

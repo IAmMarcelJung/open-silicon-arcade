@@ -1,0 +1,17 @@
+design: loop switch test for a scope (platform/gf180/loopsw_test/README.md "Scope packages"); loopsw_scope.bit 84193451
+  (md5 e541dd53): loopsw_top with SCOPE = 1, i.e. loopsw (loopsw-a2755ddc) plus copies of both probes on the Pmod J5
+  (Bank1) pads: fpga[27] X0Y6/A = J5 pin 1 = probe A copy (BD0 ^ inject), fpga[25] X0Y6/C = J5 pin 2 = probe B copy
+  ((psel ? BD3 : BD1) ^ inject); same probe LUT outputs and the same enable (driven only while pen = 1); J5 pin 5 = GND;
+  all other pads as in loopsw (the LCD pads on J13, fpga[34..41], high-Z)
+rtl: platform/gf180/loopsw_test/rtl (top loopsw_top, chparam SCOPE 1), pins platform/gf180/loopsw_test/syn/loopsw_scope.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 11 (seeds 1..24: loop and tap routes as in loopsw, control Fmax
+  closest to loopsw's), timing model tt3v30 (fabric/fabulous), --pre-route syn/lock_route.py --ignore-loops; 324/480 LC
+patch: tools/loopsw_fasm.py (12 features); loop wires, loop paths and probe tap routes identical to loopsw (same pips,
+  same model delays): the copies hang off the probe LUT outputs, the loop's load is unchanged
+timing (tools/loopsw_model.py): control Fmax 12.30 / 12.22 MHz (ideal clock / ripple c = 1; loopsw 12.73 / 12.40),
+  hold >= 12.0 ns; ruler taps 34.2 .. 252.6 ns (placed differently from loopsw: the victim sweep is loopsw's job)
+loop (tools/loopsw_predict.py): = loopsw (ring_b0 77.0 ns = 13.0 M rise/s, ring_all 77.0 ns, gray8 269.9 ns)
+gates: hiz_check 48 pads, loop_fasm 28 features (17 unused blocks), loop_check OK (3 combinational loops, none through an
+  unused block: the X4Y12 loop + 2 undriven non-inverting routing rings, as in loopsw)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh loopsw_scope-84193451 (recipe: build.sh; check: SHA256SUMS)

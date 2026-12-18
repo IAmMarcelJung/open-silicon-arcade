@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "SPI",
+  "word_read": 133,
+  "word_write": 133,
+  "byte_read": 85,
+  "byte_write": 85,
+  "loop_write_cycles": 469,
+  "loop_read_cycles": 473
+ },
+ {
+  "mode": "QSPI",
+  "word_read": 61,
+  "word_write": 49,
+  "byte_read": 49,
+  "byte_write": 37,
+  "loop_write_cycles": 385,
+  "loop_read_cycles": 401
+ },
+ {
+  "mode": "QPI",
+  "word_read": 49,
+  "word_write": 37,
+  "byte_read": 37,
+  "byte_write": 25,
+  "loop_write_cycles": 373,
+  "loop_read_cycles": 389
+ }
+]

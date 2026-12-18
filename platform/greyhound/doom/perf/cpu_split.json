@@ -1,0 +1,322 @@
+[
+ {
+  "step": "v1 baseline",
+  "subsystem": "game logic",
+  "pct": 28.74
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 26.47
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 20.86
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 11.63
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 4.18
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "other",
+  "pct": 3.52
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 2.86
+ },
+ {
+  "step": "v1 baseline",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 1.75
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "game logic",
+  "pct": 33.78
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 23.48
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 22.32
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 9.19
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "other",
+  "pct": 4.79
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 2.65
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 2.33
+ },
+ {
+  "step": "1 PSRAM QPI",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 1.46
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "game logic",
+  "pct": 29.4
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "game logic",
+  "pct": 37.5
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "game logic",
+  "pct": 38.9
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "game logic",
+  "pct": 33.9
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "game logic",
+  "pct": 33.3
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "game logic",
+  "pct": 33.7
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 24.4
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 16.1
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 16.6
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 14.4
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 14.7
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "3D render: walls/sprites (columns)",
+  "pct": 14.0
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 23.7
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 20.3
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 21.0
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 25.9
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 23.0
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "3D render: BSP/segs/setup",
+  "pct": 19.0
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 9.5
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 5.7
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 5.8
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 5.7
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 6.2
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "3D render: floors/ceilings (spans)",
+  "pct": 5.6
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "other",
+  "pct": 5.5
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "other",
+  "pct": 8.4
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "other",
+  "pct": 5.2
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "other",
+  "pct": 5.1
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "other",
+  "pct": 5.5
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "other",
+  "pct": 6.9
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 3.0
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 4.5
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 4.8
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 4.8
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 5.9
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "zone/WAD/libc memory",
+  "pct": 6.8
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 3.0
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 4.2
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 4.3
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 6.2
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 6.3
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "video out (CPU -> FPGA fb)",
+  "pct": 7.2
+ },
+ {
+  "step": "r0 ladder base",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 1.5
+ },
+ {
+  "step": "r1 reduced pixels",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 3.3
+ },
+ {
+  "step": "r2 rv32im libs",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 3.5
+ },
+ {
+  "step": "r3 SRAM code + layout",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 4.0
+ },
+ {
+  "step": "r4 c2 ISA",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 5.2
+ },
+ {
+  "step": "r5 hot data in SRAM",
+  "subsystem": "2D draw: status bar/HUD/menus",
+  "pct": 6.9
+ }
+]

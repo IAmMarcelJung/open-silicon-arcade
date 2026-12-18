@@ -1,0 +1,11 @@
+# icache_fb common pin plan, FRAME_MARK variant m (2026-11-22, trial): as icache_fb_v4.pcf, but FRAME_MARK on J3.9 = Bank0
+# GPIO6 (NC pin of the PmodVGA J2 header; J3 empty with the TinyVGA in J5), Pmod A1 back to its pad (constant high).
+set_io pmod_d[3] X0Y6/B
+set_io pmod_clk  X0Y6/A
+set_io pmod_d[0] X0Y5/B
+set_io pmod_a1   X0Y5/A
+set_io pmod_d[1] X0Y4/B
+set_io pmod_d[2] X0Y4/A
+set_io pmod_a0   X0Y3/B
+set_io pmod_a2   X0Y3/A
+set_io frame_mark X0Y11/B

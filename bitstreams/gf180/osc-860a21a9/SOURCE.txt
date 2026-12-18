@@ -1,0 +1,13 @@
+design: unused-block oscillation test (platform/gf180/osc_test/README.md); osc.bit 860a21a9 (md5 7a4c9682): bottom-row
+  loops through the unused MULADD X6Y12 and RegFile X4Y12 kept, loop gate bypassed on purpose; osc_quiet.bit dbaf9486
+  (md5 1aa11eb7): the same routed fasm + loop_fasm.py (30 features), loop gate passes
+rtl: platform/gf180/osc_test/rtl (top osc_test_top), pins platform/gf180/osc_test/syn/osc_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous); 419/480 LC, nextpnr
+  Fmax 6.16 MHz
+probes and kicks (platform/gf180/osc_test/tools/osc_fasm.py on the routed fasm): X7Y12/E = XOR of X6Y12 Q7 Q6 Q5 and
+  the inject pad, X5Y12/A = XOR of X4Y12 BD3 BD1 BD0 and the inject pad; kick LUTs (kick AND LFSR bit) -> X6Y12 C3 C6
+  C16 B0 B4, X4Y12 W_en D0 D1 B_ADR2; paths and model delays in probe.log of the build directory
+check: tools/bit_check.py decodes both bits: probe inputs = the named loop wires + inject pad, probe -> pads, kick LUT ->
+  block input, loops through unused blocks in osc.bit, none in osc_quiet.bit (bitcheck.log)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh osc-860a21a9 (recipe: build.sh; check: SHA256SUMS)

@@ -1,0 +1,8 @@
+[submodule "engines/doom_riscv"]
+	path = engines/doom_riscv
+	url = ../doom_riscv.git
+	branch = main
+[submodule "engines/wolf4sdl"]
+	path = engines/wolf4sdl
+	url = ../wolf4sdl.git
+	branch = main

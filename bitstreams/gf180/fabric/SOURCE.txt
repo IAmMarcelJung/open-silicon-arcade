@@ -1,0 +1,27 @@
+gf180 (wafer.space run 1) FABulous flow files for bitstreams/gf180/build.sh, only what the flow reads:
+
+  fabulous/.FABulous/pips.txt       routing graph with the tt3v30 timing model (typical 3.3 V; pip delays as integer
+                                    ps, nextpnr pipDelayScale = 0.001), md5 2299bd41
+  fabulous/.FABulous/bel.v3.txt     BELs (nextpnr fabulous uarch, bel.v3 format), md5 e968aaca
+  fabulous/.FABulous/placement_estimate.txt  md5 fd3366af
+  fabulous/bitStreamSpec.bin        FASM feature -> config bit map, md5 a94bce56 (= the bring-up repo's)
+  techmap/*, primitives/{prims,extra_primitives}.v, memlib/ram_regfile.txt, scripts/bit_gen.py
+                                    yosys synth_fabulous maps / primitives / bitstream generator, copied unchanged
+                                    from mole99/wsrun1-fpga-bringup (https://github.com/mole99/wsrun1-fpga-bringup)
+                                    commit 81a9a99eec0156a07ba561fa9f058633565794c3, user_designs/<same path>
+                                    (Leo Moser, Apache-2.0)
+  abc/area.abc                      ABC LUT-mapping script for the Doom package
+  timing/clk_stitch_tt3v30.json     fabric clock arrival per tile (ns, tt 3.3 V): the user clock ripples tile to tile
+                                    (UserCLK -> UserCLKo buffer per tile). From the tapeout files (tile netlists + SPEF),
+                                    OpenSTA on whole fabric columns with the inter-tile clock wire stitched in (per-tile
+                                    STA drops it); ~2.9 ns per LUT4AB tile. md5 cd104da5. Read by build.sh TM=wpclk
+                                    (common/tools/clk_bels.py): steers placement only.
+
+pips/bel/bitStreamSpec describe the gf180mcu FABulous fabric (mole99/gf180mcu-fabulous-fpga, Apache-2.0); the delays in
+pips.txt come from our own timing model of that fabric (per-tile STA at tt 3.3 V), not from FABulous.
+Unused pads: common/tools/hiz_fasm.py + hiz_check.py (shared with bitstreams/greyhound).
+Unused RegFiles / multipliers: common/tools/loop_fasm.py + loop_check.py.
+Writes into unused GF_SRAMs / RegFiles: common/tools/tie_fasm.py + tie_check.py, only with TIE=1 (does not stop the
+writes during a load on chip 1: platform/gf180/retention_test/README.md).
+tools: yosys 0.68 + nextpnr-generic 3e53a0bf (FABulous uarch) + fasm 0.0.2, the pins of the bring-up repo's
+user_designs/flake.nix (nix-eda 7.8.0); flake.nix .#gf180 reproduces them (same Nix store paths).

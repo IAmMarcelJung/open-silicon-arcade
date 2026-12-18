@@ -1,0 +1,15 @@
+design: RegFile / SRAM retention across reconfiguration (platform/gf180/retention_test/README.md); retention.bit
+  833074c9 (md5 b7e61f3e): writes a seeded LFSR pattern into all 12 RegFiles (X4Y1..X4Y12, pinned) and all 6 GF_SRAMs
+  (X8Y2..X8Y12, pinned) on a UART command and reads everything back in one CRC-16 frame; writes gated by the rst_n pad;
+  UART rx GP8, tx GP9, reset GP10, all other pads high-Z
+blank.bit b37ca7b8 (md5 ce5aa65e): no design, config all zero except the 48 pad T muxes = VCC0 (high-Z): the fabric's
+  default muxes everywhere else (unused RegFile W_en etc. on their defaults, unused-block loops NOT registered)
+rtl: platform/gf180/retention_test/rtl (top retention_top), pins platform/gf180/retention_test/syn/retention.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 1, timing model tt3v30 (fabric/fabulous); 423/480 LC;
+  nextpnr Fmax 7.74 MHz
+timing (skew_test/tools/skew_model.py Design, physical LUT pins): Fmax 7.94 / 7.61 MHz, hold >= 15.5 / 11.5 ns for
+  clock ripple c = 0 / 1; GF_SRAM paths have no arcs in the model (untimed): the runner uses 3.125 MHz
+gates: unused pads high-Z (hiz_check: 48 pads), outputs of the 6 unused multipliers registered (loop_fasm.py),
+  loop_check OK (3 combinational loops, routing wires only, no block); blank.bit: hiz_check 48 pads
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh retention-833074c9 (recipe: build.sh; check: SHA256SUMS)

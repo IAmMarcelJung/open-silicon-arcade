@@ -1,0 +1,21 @@
+design: loop switch test (platform/gf180/loopsw_test/README.md); loopsw.bit a2755ddc (md5 1e9d930a): RegFile X4Y12 used
+  by the design (write port + port A: contents written / read back over a UART), its port B left as the blank fabric's
+  loop B_ADR = {BD0, BD3, 0, BD1, BD0} on exactly the default-mux routing (nets locked before routing,
+  syn/lock_route.py), so the contents switch the loop (still or a ring of a known cycle, pico/loopsw_sets.py); probe
+  LUTs X5Y12.H = BD0 ^ inject (GP11), X3Y12.H = (psel ? BD3 : BD1) ^ inject (GP13), pads driven only while pen = 1;
+  victim: two pinned 12-tap delay rulers across the RegFile column, near (Y12/Y11) and far (Y1/Y2), per-tap sticky
+  error flops in each frame; UART rx GP8, tx GP9, reset GP10, inject GP12, all other pads high-Z
+rtl: platform/gf180/loopsw_test/rtl (top loopsw_top), pins platform/gf180/loopsw_test/syn/loopsw_test.pcf
+synth: yosys 0.68 synth_fabulous (its own LUT mapping)
+pnr: nextpnr-generic 3e53a0bf --uarch fabulous --seed 14 (best control Fmax of seeds 1..16), timing model tt3v30
+  (fabric/fabulous), --pre-route syn/lock_route.py --ignore-loops (nextpnr's STA cannot time through the loop);
+  325/480 LC; nextpnr Fmax 3.65 MHz = the longest ruler tap, by design
+patch: tools/loopsw_fasm.py routes the loop taps to the probe LUTs over free muxes and sets their INITs (12 features);
+  re-checked on the final fasm (--check): one loop through X4Y12/A, 49 wires, default paths, probes as specified
+timing (tools/loopsw_model.py, physical LUT pins, ideal clock and clock ripple c = 1): control Fmax 12.73 / 12.40 MHz,
+  hold >= 10.3 ns; ruler taps 33.5 .. 252.6 ns (taps 3..11 below the control Fmax); predict.txt / predict.json
+loop (tools/loopsw_predict.py, tt3v30 route + read arcs, inertial): per content set period and rise/s of BD0 BD1 BD3,
+  e.g. ring_b0 77.0 ns = 13.0 M rise/s, ring_all 77.0 ns, gray8 269.9 ns; predict.txt, loop.json (paths, arcs)
+gates: unused pads high-Z (hiz_check: 48 pads), outputs of the 17 unused RegFiles / multipliers registered (loop_fasm.py,
+  28 features), loop_check OK (3 combinational loops, none through an unused block: the X4Y12 loop is the design's)
+build: nix develop .#gf180 -c bitstreams/gf180/build.sh loopsw-a2755ddc (recipe: build.sh; check: SHA256SUMS)

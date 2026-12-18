@@ -1,0 +1,86 @@
+[
+ {
+  "group": "Draw the view straight into the shown fb (no back buffer)",
+  "config": "FBV_DIRECT=1 on '3D view at fb size'",
+  "s_frame": 0.113,
+  "fps": 8.88,
+  "mcycles_frame": 2.84,
+  "base": 0.141,
+  "delta_pct": -20.3,
+  "source": "tools/variant.sh fbview",
+  "note": "simulation only; flickers as is (clear then overdraw), target of per-column compositing",
+  "chart": true
+ },
+ {
+  "group": "Screen off PSRAM (rvsim -W, 3 cycles/access ~ drawing into the fabric fb)",
+  "config": "on the default build",
+  "s_frame": 0.158,
+  "fps": 6.33,
+  "mcycles_frame": 3.98,
+  "base": 0.242,
+  "delta_pct": -34.6,
+  "source": "tools/variant.sh final_scr",
+  "note": "simulation only; step 3 plan",
+  "chart": true
+ },
+ {
+  "group": "Screen off PSRAM (rvsim -W, 3 cycles/access ~ drawing into the fabric fb)",
+  "config": "on 'ray caster in SRAM'",
+  "s_frame": 0.204,
+  "fps": 4.9,
+  "mcycles_frame": 5.14,
+  "base": 0.3,
+  "delta_pct": -31.9,
+  "source": "tools/variant.sh B_scr",
+  "note": "simulation only",
+  "chart": true
+ },
+ {
+  "group": "Screen off PSRAM (rvsim -W, 3 cycles/access ~ drawing into the fabric fb)",
+  "config": "on the stock port",
+  "s_frame": 0.371,
+  "fps": 2.7,
+  "mcycles_frame": 9.34,
+  "base": 0.466,
+  "delta_pct": -20.5,
+  "source": "tools/variant.sh base_scr",
+  "note": "simulation only",
+  "chart": true
+ },
+ {
+  "group": "Other SRAM pick",
+  "config": "small wall/sprite functions instead of AsmRefresh (no -W)",
+  "s_frame": 0.328,
+  "fps": 3.04,
+  "mcycles_frame": 8.27,
+  "base": 0.466,
+  "delta_pct": -29.6,
+  "source": "tools/variant.sh A",
+  "note": "simulation only; lost to the AsmRefresh pick",
+  "chart": true
+ },
+ {
+  "group": "Estimate, not simulated: after step 3",
+  "config": "fb rendering + 160-column sprites/clears + better SRAM pick",
+  "s_frame": 0.13,
+  "fps": 7.69,
+  "mcycles_frame": 3.27,
+  "base": 0.242,
+  "delta_pct": -46.2,
+  "source": "feasibility-study projection (3.0-3.5 Mcycles/frame)",
+  "note": "estimate only, range 0.12-0.14 s",
+  "chart": true
+ },
+ {
+  "group": "Reference: Doom v1 baseline in the same emulator",
+  "config": "Doom v1 baseline",
+  "s_frame": 1.87,
+  "fps": 0.53,
+  "mcycles_frame": 47.08,
+  "base": 0.466,
+  "delta_pct": 300.9,
+  "source": "doom perf/PERF.md",
+  "note": "other game; silicon 1.88-2.13 s/frame",
+  "chart": true
+ }
+]

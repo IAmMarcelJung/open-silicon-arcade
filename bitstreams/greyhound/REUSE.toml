@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Marcel Jung
+# SPDX-License-Identifier: Apache-2.0
+# Licence annotations for files copied without a header of their own (a header line would shift the source line
+# numbers that Yosys builds cell names from, and so change the bitstreams). Copied files that carry an in-file header
+# keep it; "aggregate" adds the holder named here. The last matching annotation wins.
+version = 1
+
+[[annotations]]
+path = ["*/rtl/**", "*/SOURCE.txt", "*/SHA256SUMS", "*/icache_fb/*.h", "*/loops/icache_fb/*.h", "build.sh", ".gitignore"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Marcel Jung"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["fabric/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2025 Leo Moser"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["fabric/makefile.include", "fabric/SOURCE.txt"]
+precedence = "closest"
+SPDX-FileCopyrightText = ["2025 Leo Moser", "2026 Marcel Jung"]
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["vga_framebuffer_periph-bab5ed3c/**"]
+precedence = "closest"
+SPDX-FileCopyrightText = "2025 Leo Moser"
+SPDX-License-Identifier = "Apache-2.0"

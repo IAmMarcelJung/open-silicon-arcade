@@ -1,0 +1,9 @@
+# TinyVGA in J5 = Bank1 (GPIO8-15, today's pads): pins 1-4 R1 G1 B1 VS, 7-10 R0 G0 B0 HS
+set_io tinyvga_r[1] X0Y10/B
+set_io tinyvga_g[1] X0Y10/A
+set_io tinyvga_b[1] X0Y9/B
+set_io tinyvga_vs   X0Y9/A
+set_io tinyvga_r[0] X0Y8/B
+set_io tinyvga_g[0] X0Y8/A
+set_io tinyvga_b[0] X0Y7/B
+set_io tinyvga_hs   X0Y7/A
